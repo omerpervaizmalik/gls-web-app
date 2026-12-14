@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Pakistan Property Dimensions, House Construction Cost & Masonry Reference Data (2026)",
+    "authority": "DHA / LDA Bylaws & Lahore/Islamabad Market Construction Rates (2026)"
+  },
+  "societyPlotPresets": [
+    { "id": "3m", "label": "3 Marla (225 sq ft)", "marla": 3, "dim": "20 × 33.75 ft", "plotSqFt": 675, "typicalDoubleCoveredSqFt": 1200 },
+    { "id": "5m", "label": "5 Marla (DHA / LDA)", "marla": 5, "dim": "25 × 45 ft", "plotSqFt": 1125, "typicalDoubleCoveredSqFt": 1950 },
+    { "id": "7m", "label": "7 Marla", "marla": 7, "dim": "30 × 52.5 ft", "plotSqFt": 1575, "typicalDoubleCoveredSqFt": 2550 },
+    { "id": "10m", "label": "10 Marla (DHA / LDA)", "marla": 10, "dim": "35 × 65 ft", "plotSqFt": 2250, "typicalDoubleCoveredSqFt": 3300 },
+    { "id": "1k", "label": "1 Kanal (DHA / LDA)", "marla": 20, "dim": "50 × 90 ft", "plotSqFt": 4500, "typicalDoubleCoveredSqFt": 5200 },
+    { "id": "2k", "label": "2 Kanal (DHA / LDA)", "marla": 40, "dim": "75 × 120 ft", "plotSqFt": 9000, "typicalDoubleCoveredSqFt": 8500 }
+  ],
+  "constructionRatesPerSqFt": {
+    "grey_standard": { "label": "Grey Structure (Standard)", "rate": 3200, "type": "grey" },
+    "grey_premium": { "label": "Grey Structure (A+ / DHA Spec)", "rate": 3900, "type": "grey" },
+    "turnkey_standard": { "label": "Complete Turnkey (Standard)", "rate": 6800, "type": "turnkey" },
+    "turnkey_aclass": { "label": "Complete Turnkey (A-Class)", "rate": 8200, "type": "turnkey" },
+    "turnkey_luxury": { "label": "Complete Turnkey (Luxury / Imported)", "rate": 10200, "type": "turnkey" }
+  },
+  "materialPer1000SqFt": {
+    "bricks": 27000,
+    "cementBags": 320,
+    "steelTons": 1.9,
+    "sandCft": 1800,
+    "crushCft": 1100
+  },
+  "wallBricksPerSqFt": {
+    "4.5": 4.5,
+    "9": 9.0,
+    "13.5": 13.5
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Pakistan Federal GST & Provincial Sales Tax on Services Rates",
+    "authority": "Sales Tax Act 1990 & Provincial Revenue Authorities (PRA, SRB, KPRA, BRA, ICT)"
+  },
+  "presets": [
+    { "id": "fbr-gst-18", "label": "FBR Standard GST (Goods)", "authority": "FBR", "rate": 0.18, "furtherTax": 0 },
+    { "id": "fbr-unreg-22", "label": "FBR GST + 4% Further Tax (Unregistered Buyer)", "authority": "FBR", "rate": 0.18, "furtherTax": 0.04 },
+    { "id": "pra-16", "label": "Punjab Sales Tax on Services (PRA Standard)", "authority": "PRA", "rate": 0.16, "furtherTax": 0 },
+    { "id": "srb-15", "label": "Sindh Sales Tax on Services (SRB Standard)", "authority": "SRB", "rate": 0.15, "furtherTax": 0 },
+    { "id": "kpra-15", "label": "KP Sales Tax on Services (KPRA Standard)", "authority": "KPRA", "rate": 0.15, "furtherTax": 0 },
+    { "id": "bra-15", "label": "Balochistan Sales Tax on Services (BRA Standard)", "authority": "BRA", "rate": 0.15, "furtherTax": 0 },
+    { "id": "ict-15", "label": "Islamabad Sales Tax on Services (ICT Standard)", "authority": "ICT / FBR", "rate": 0.15, "furtherTax": 0 },
+    { "id": "telecom-195", "label": "Telecom / Internet Services Sales Tax", "authority": "Provincial / ICT", "rate": 0.195, "furtherTax": 0 }
+  ]
+}

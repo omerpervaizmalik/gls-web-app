@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Group D — Legal Utilities & Unique GLS Edge (Amount in Words, Wirasat, Court Fee & Zakat)",
+    "authority": "Court Fees Act 1870 (Punjab), Hanafi Faraid Islamic Inheritance Law & Zakat & Ushr Ordinance"
+  },
+  "courtFee": {
+    "punjab": {
+      "label": "Punjab (Civil / Money Suits)",
+      "exemptUpTo": 25000,
+      "adValoremRate": 0.075,
+      "maxCap": 15000
+    },
+    "islamabad": {
+      "label": "Islamabad (ICT)",
+      "exemptUpTo": 25000,
+      "adValoremRate": 0.075,
+      "maxCap": 15000
+    },
+    "sindh": {
+      "label": "Sindh (High Court / Civil)",
+      "exemptUpTo": 25000,
+      "adValoremRate": 0.075,
+      "maxCap": 15000
+    }
+  },
+  "zakat": {
+    "rate": 0.025,
+    "goldNisabTola": 7.5,
+    "silverNisabTola": 52.5,
+    "defaultGoldPerTolaPkr": 280000,
+    "defaultSilverPerTolaPkr": 3400
+  }
+}

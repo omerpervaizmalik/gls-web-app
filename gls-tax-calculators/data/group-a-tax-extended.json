@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Group A — Extended FBR, PSX Shares CGT, Third Schedule Depreciation, Punjab Professional Tax & E-Commerce",
+    "authority": "Income Tax Ordinance 2001 (Sec 23, 37A, Third Schedule) & Punjab Finance Act"
+  },
+  "sharesCgt": {
+    "before_2013": { "filer": 0, "nonFiler": 0, "label": "Acquired before 1 July 2013 (Exempt)" },
+    "2013_to_2022": { "filer": 0.125, "nonFiler": 0.25, "label": "Acquired 1 Jul 2013 – 30 Jun 2022" },
+    "2022_to_2024": [
+      { "maxYears": 1, "filer": 0.15, "nonFiler": 0.30 },
+      { "maxYears": 2, "filer": 0.125, "nonFiler": 0.25 },
+      { "maxYears": 3, "filer": 0.10, "nonFiler": 0.20 },
+      { "maxYears": 4, "filer": 0.075, "nonFiler": 0.15 },
+      { "maxYears": 5, "filer": 0.05, "nonFiler": 0.10 },
+      { "maxYears": 6, "filer": 0.025, "nonFiler": 0.05 },
+      { "maxYears": null, "filer": 0, "nonFiler": 0 }
+    ],
+    "on_or_after_2024": { "filer": 0.15, "nonFiler": 0.30, "label": "Acquired on/after 1 July 2024" }
+  },
+  "depreciationThirdSchedule": [
+    { "id": "building", "label": "Building (All Types)", "normalRate": 0.10, "initialAllowanceRate": 0 },
+    { "id": "furniture", "label": "Furniture & Fittings", "normalRate": 0.15, "initialAllowanceRate": 0 },
+    { "id": "plant_machinery", "label": "Plant & Machinery (Eligible for 25% Initial Allowance)", "normalRate": 0.15, "initialAllowanceRate": 0.25 },
+    { "id": "motor_vehicles", "label": "Motor Vehicles (Non-Plying for Hire)", "normalRate": 0.15, "initialAllowanceRate": 0 },
+    { "id": "computers_it", "label": "Computer Hardware, Printers & IT Equipment", "normalRate": 0.30, "initialAllowanceRate": 0.25 },
+    { "id": "mineral_oil", "label": "Below-Ground Installations (Mineral Oil)", "normalRate": 1.00, "initialAllowanceRate": 0 }
+  ],
+  "punjabProfessionalTax": [
+    { "id": "company_small", "label": "Company (Paid-up Capital up to Rs. 5M)", "annualFee": 5000 },
+    { "id": "company_mid", "label": "Company (Paid-up Capital Rs. 5M – 50M)", "annualFee": 20000 },
+    { "id": "company_large", "label": "Company (Paid-up Capital Rs. 50M – 200M)", "annualFee": 50000 },
+    { "id": "company_xl", "label": "Company (Paid-up Capital above Rs. 200M)", "annualFee": 100000 },
+    { "id": "professional_firm", "label": "Lawyers, Doctors, CAs, Consultants & Architects", "annualFee": 2000 },
+    { "id": "shop_commercial", "label": "Commercial Shop / Establishment (Municipal Area)", "annualFee": 2000 },
+    { "id": "factory_small", "label": "Factory / Industrial Unit (10–25 Employees)", "annualFee": 5000 },
+    { "id": "import_export", "label": "Import / Export / Wholesale Business", "annualFee": 5000 }
+  ]
+}

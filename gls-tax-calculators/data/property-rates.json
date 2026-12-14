@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "title": "Pakistan FBR Property Transfer Tax (Sec 236K & 236C: FY 2025-26 vs FY 2026-27) & Provincial Levies",
+    "authority": "Income Tax Ordinance 2001 (First Schedule Part IV, Divisions X & XVIII) & Provincial Stamp/Excise Schedules",
+    "notes": "Finance Act 2026 flattened filer rates (1.25% buyer / 2.75% seller), removed the late-filer tier, and omitted Section 7E from Tax Year 2027. FED on property allotment was abolished in FY 2025-26."
+  },
+  "historicalComparison": {
+    "2025-26": {
+      "label": "FY 2025-26 (Finance Act 2025 — Prior Tiered Filer Rates)",
+      "buyer236KFilerSlabs": [
+        { "maxValue": 50000000, "rate": 0.015, "label": "1.5% (Up to Rs. 50M)" },
+        { "maxValue": 100000000, "rate": 0.02, "label": "2.0% (Rs. 50M – 100M)" },
+        { "maxValue": null, "rate": 0.025, "label": "2.5% (Above Rs. 100M)" }
+      ],
+      "seller236CFilerSlabs": [
+        { "maxValue": 50000000, "rate": 0.045, "label": "4.5% (Up to Rs. 50M)" },
+        { "maxValue": 100000000, "rate": 0.05, "label": "5.0% (Rs. 50M – 100M)" },
+        { "maxValue": null, "rate": 0.055, "label": "5.5% (Above Rs. 100M)" }
+      ]
+    }
+  },
+  "federal": {
+    "section236K_buyer": {
+      "filer": { "flatRate": 0.0125, "label": "1.25% (ATL Filer — FA 2026 Flat)" },
+      "overseas": { "flatRate": 0.0125, "label": "1.25% (Overseas NICOP/POC <183 days)" },
+      "nonFilerSlabs": [
+        { "maxValue": 50000000, "rate": 0.105, "label": "10.5% (Up to Rs. 50M)" },
+        { "maxValue": 100000000, "rate": 0.145, "label": "14.5% (Rs. 50M – 100M)" },
+        { "maxValue": null, "rate": 0.185, "label": "18.5% (Above Rs. 100M)" }
+      ]
+    },
+    "section236C_seller": {
+      "filer": { "flatRate": 0.0275, "label": "2.75% (ATL Filer — FA 2026 Flat)" },
+      "overseas": { "flatRate": 0.0275, "label": "2.75% (Overseas NICOP/POC <183 days)" },
+      "nonFiler": { "flatRate": 0.115, "label": "11.5% (Non-Filer)" }
+    }
+  },
+  "provinces": {
+    "punjab": {
+      "label": "Punjab",
+      "urban": { "stampDuty": 0.01, "cvt": 0.0, "tip": 0.01, "registrationFee": 0.001, "plraFixedFee": 3300 },
+      "rural": { "stampDuty": 0.01, "cvt": 0.0, "tip": 0.01, "registrationFee": 0.001, "plraFixedFee": 3300 }
+    },
+    "islamabad": {
+      "label": "Islamabad (ICT)",
+      "urban": { "stampDuty": 0.01, "cvt": 0.02, "tip": 0.0, "registrationFee": 0.001, "plraFixedFee": 0 },
+      "rural": { "stampDuty": 0.01, "cvt": 0.02, "tip": 0.0, "registrationFee": 0.001, "plraFixedFee": 0 }
+    },
+    "sindh": {
+      "label": "Sindh",
+      "urban": { "stampDuty": 0.02, "cvt": 0.02, "tip": 0.0, "registrationFee": 0.01, "plraFixedFee": 0 },
+      "rural": { "stampDuty": 0.02, "cvt": 0.02, "tip": 0.0, "registrationFee": 0.01, "plraFixedFee": 0 }
+    },
+    "kpk": {
+      "label": "Khyber Pakhtunkhwa",
+      "urban": { "stampDuty": 0.01, "cvt": 0.01, "tip": 0.01, "registrationFee": 0.005, "plraFixedFee": 0 },
+      "rural": { "stampDuty": 0.01, "cvt": 0.0, "tip": 0.01, "registrationFee": 0.005, "plraFixedFee": 0 }
+    }
+  }
+}

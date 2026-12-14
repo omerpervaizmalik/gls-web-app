@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Pakistan Statutory Tax Rate Cards, Historical Changes, Rules & Bilingual FAQs (FY 2021-22 to FY 2026-27)",
+    "lastReviewed": "2026-12-13",
+    "sources": [
+      "Income Tax Ordinance, 2001 (First Schedule, Part I–IV & Tenth Schedule)",
+      "Finance Acts 2021, 2022, 2023, 2024, 2025 & 2026",
+      "FBR Withholding Tax Rate Card (updated 30 June 2026)",
+      "Sales Tax Act 1990 & Provincial Revenue Acts (PRA, SRB, KPRA, BRA)",
+      "Companies Act 2017 (Seventh Schedule — SECP eZfile)",
+      "Punjab Stamp Act, Court Fees Act 1870 & Standing Orders Ordinance"
+    ]
+  },
+  "guides": {
+    "salary": {
+      "lawCitation": "Income Tax Ordinance 2001 — First Schedule, Part I, Division I, Clause (1A) & Section 4AB",
+      "whatChangedEn": [
+        "FY 2026-27 (Finance Act 2026): Salaried 9% surcharge above Rs. 10M completely abolished; expanded from 6 to 8 slabs (20%, 25%, 29%, 32%, 35% only above Rs. 7M).",
+        "FY 2025-26 (Finance Act 2025): Entry slab (Rs. 600k–1.2M) cut from 5% to 1%; surcharge lowered from 10% to 9%.",
+        "FY 2024-25 (Finance Act 2024): Introduced 10% Section 4AB surcharge above Rs. 10M and steepened mid brackets (5% to 35% above Rs. 4.1M).",
+        "FY 2021-22 to 2023-24: No surcharge; 12 slabs in 2021-22, 7 slabs in 2022-23, 6 slabs in 2023-24."
+      ],
+      "whatChangedUr": [
+        "مالی سال 2026-27 (فنانس ایکٹ 2026): 1 کروڑ سے زائد تنخواہ پر 9% سرچارج مکمل ختم؛ سلیبز 6 سے بڑھا کر 8 کر دیے گئے اور 35% ریٹ اب صرف 70 لاکھ سے اوپر لگے گا۔",
+        "مالی سال 2025-26: ابتدائی سلیب (6 سے 12 لاکھ) کا ریٹ 5% سے کم کر کے 1% اور سرچارج 10% سے 9% کیا گیا۔",
+        "مالی سال 2024-25: 1 کروڑ سے زائد آمدن پر 10% سرچارج نافذ کیا گیا تھا، جبکہ 2021-22 تا 2023-24 کوئی سرچارج نہیں تھا۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "When do salaried tax slabs apply instead of business slabs?",
+          "qUr": "تنخواہ دار (Salaried) سلیبز کب لاگو ہوتے ہیں؟",
+          "aEn": "Only when salary exceeds 75% of your total annual taxable income. At 75% or less, higher Business/Non-Salaried slabs apply to the entire income.",
+          "aUr": "جب آپ کی تنخواہ کل سالانہ قابلِ ٹیکس آمدن کے 75% سے زیادہ ہو۔ اگر تنخواہ 75% یا اس سے کم ہو تو پوری آمدن پر بزنس سلیبز لاگو ہوتے ہیں۔"
+        },
+        {
+          "qEn": "Why include historical years (2021-22 to 2025-26)?",
+          "qUr": "پرانے سالوں (2021-22 تا 2025-26) کے سلیبز کیوں شامل ہیں؟",
+          "aEn": "For filing late or revised FBR returns, checking prior-year employer WHT certificates, salary arrears, and responding to FBR audit notices.",
+          "aUr": "پرانے یا ترمیم شدہ ایف بی آر ریٹرن فائل کرنے، بقایا جات (Arrears) اور ایف بی آر آڈٹ نوٹسز کے جواب کے لیے پرانے سالوں کا درست حساب ضروری ہوتا ہے۔"
+        }
+      ]
+    },
+    "business": {
+      "lawCitation": "Income Tax Ordinance 2001 — First Schedule, Part I, Division I, Clause (1), Section 4AB & Section 113",
+      "whatChangedEn": [
+        "FY 2025-26 & 2026-27 slabs remain identical: 0% up to Rs. 600k, scaling up to 45% above Rs. 5.6M (capped at 40% for Professional Firm AOPs such as law/CA firms).",
+        "Section 4AB 10% Surcharge above Rs. 10M STILL applies to Business Individuals & AOPs in FY 2026-27 (unlike salaried individuals).",
+        "Section 113 Minimum Turnover Tax (1.25% general) triggers if annual turnover is Rs. 100 million or above; excess carries forward up to 3 years."
+      ],
+      "whatChangedUr": [
+        "کاروباری افراد اور اے او پی کے لیے 2025-26 اور 2026-27 کے سلیبز یکساں ہیں (زیادہ سے زیادہ 45%، لیکن وکلاء اور سی اے کی پروفیشنل فرمز کے لیے 40% کیپ)۔",
+        "1 کروڑ سے زائد کاروباری آمدن پر 10% سرچارج 2026-27 میں بھی برقرار ہے۔",
+        "10 کروڑ یا زائد سالانہ ٹرن اوور پر سیکشن 113 کے تحت 1.25% کم از کم ٹرن اوور ٹیکس لاگو ہوتا ہے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Do partners pay tax again on profit received from an AOP?",
+          "qUr": "کیا پارٹنرشپ (AOP) کے منافع پر پارٹنرز کو دوبارہ ٹیکس دینا پڑتا ہے؟",
+          "aEn": "No — under Section 92, once the AOP pays its tax, the partners' share is exempt (unless turnover >= Rs. 300M and audited accounts are not filed).",
+          "aUr": "نہیں — سیکشن 92 کے تحت جب اے او پی اپنا ٹیکس ادا کر دے تو پارٹنرز کا حصہ دوبارہ ٹیکس سے مستثنیٰ ہے (بشرطیکہ 30 کروڑ سے زائد ٹرن اوور پر آڈٹ شدہ اکاؤنٹس جمع ہوں)۔"
+        }
+      ]
+    },
+    "property": {
+      "lawCitation": "Income Tax Ordinance 2001 — Sections 236K, 236C, 68, 7E (Omitted FA 2026) & Provincial Stamp Acts",
+      "whatChangedEn": [
+        "FY 2026-27 (Finance Act 2026): Flattened Filer rates to 1.25% (Buyer 236K) and 2.75% (Seller 236C) across all values, replacing the 2025-26 progressive filer slabs (1.5%–2.5% / 4.5%–5.5%).",
+        "Late-Filer penalty tier removed in FY 2026-27; Section 7E (1% deemed rental tax) OMITTED from Tax Year 2027; FED (3%–7%) abolished in FY 2025-26.",
+        "Valuation Basis: Federal 236K/236C apply on max(Deed Price, FBR Sec 68 Value); Provincial Stamp Duty/CVT apply on max(Deed Price, DC Value).",
+        "Overseas Pakistanis holding NICOP/POC staying <183 days in Pakistan qualify for Filer rates via FBR portal verification."
+      ],
+      "whatChangedUr": [
+        "فنانس ایکٹ 2026 میں فائلر کے لیے 236K (خریدار) فلیٹ 1.25% اور 236C (فروخت کنندہ) فلیٹ 2.75% کر دیا گیا ہے، اور لیٹ فائلر کیٹیگری ختم کر دی گئی ہے۔",
+        "سیکشن 7E (پراپرٹی پر 1% فرضی کرایہ ٹیکس) ٹیکس سال 2027 سے مکمل ختم کر دیا گیا ہے، اور FED پہلے ہی 2025-26 میں ختم ہو چکا ہے۔",
+        "اوورسیز پاکستانی (NICOP/POC ہولڈرز جن کا قیام 183 دن سے کم ہو) فائلر ریٹ کے حقدار ہیں۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "How does FY 2026-27 compare to FY 2025-26 for Filers?",
+          "qUr": "فائلر کے لیے 2026-27 اور 2025-26 کے ریٹس میں کیا فرق ہے؟",
+          "aEn": "In FY 2025-26 Filers paid 1.5%/2%/2.5% (236K) and 4.5%/5%/5.5% (236C). Finance Act 2026 slashed both to flat 1.25% and 2.75%, saving lakhs on every deal.",
+          "aUr": "2025-26 میں فائلرز پر 1.5% تا 2.5% (236K) اور 4.5% تا 5.5% (236C) لاگو تھا؛ 2026-27 میں دونوں کو کم کر کے فلیٹ 1.25% اور 2.75% کر دیا گیا ہے۔"
+        }
+      ]
+    },
+    "wht": {
+      "lawCitation": "Income Tax Ordinance 2001 — Sections 149, 153, 154, 154A, 154B, 155, 231AB, 233, 235, 236 & Tenth Schedule",
+      "whatChangedEn": [
+        "Finance Act 2026 introduced a dedicated 15% ATL / 30% Non-ATL line for Independent Professionals (lawyers, doctors, CAs, architects, software developers).",
+        "General services reduced from 15% to 14% (ATL), while listed services (transport, courier, hotel, security) increased to 7% (ATL).",
+        "PSEB-registered IT export rate of 0.25% under Section 154A extended through Tax Year 2029.",
+        "Tenth Schedule Rule 1 doubles (+100%) most withholding rates for Non-ATL persons (and triples/+200% for Sec 231B vehicle registrations)."
+      ],
+      "whatChangedUr": [
+        "فنانس ایکٹ 2026 میں آزاد پروفیشنلز (وکلاء، ڈاکٹرز، سی اے، آرکیٹیکٹس، سافٹ ویئر ڈویلپرز) کے لیے 15% فائلر اور 30% نان فائلر کی الگ کیٹیگری شامل کی گئی ہے۔",
+        "عام سروسز کا ریٹ 15% سے کم ہو کر 14% جبکہ لسٹڈ سروسز کا 7% کر دیا گیا؛ پی ایس ای بی آئی ٹی ایکسپورٹ کا 0.25% ریٹ ٹیکس سال 2029 تک بڑھا دیا گیا ہے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "What is the difference between Minimum, Final, and Adjustable tax?",
+          "qUr": "Minimum، Final اور Adjustable ٹیکس میں کیا فرق ہے؟",
+          "aEn": "Adjustable tax is credited against your final return (excess is refundable). Minimum tax cannot be refunded if normal tax is lower. Final tax fully settles liability on that income.",
+          "aUr": "Adjustable ٹیکس سالانہ ریٹرن میں ایڈجسٹ/ریفنڈ ہو سکتا ہے؛ Minimum ٹیکس کم از کم واجب الادا ہوتا ہے (ریفنڈ نہیں ہوتا)؛ Final ٹیکس اس آمدن پر حتمی ادائیگی ہوتا ہے۔"
+        }
+      ]
+    },
+    "electax": {
+      "lawCitation": "Income Tax Ordinance 2001 — Section 235, Section 235(4) & Tenth Schedule Rule 10",
+      "whatChangedEn": [
+        "Company Consumers: 100% of Section 235 tax deducted on electricity bills is Adjustable against corporate tax liability.",
+        "Individual / AOP (Commercial & Industrial): If monthly bill is Rs. 30,000 or less, Section 235 tax is Minimum (non-refundable). Above Rs. 30,000/month, it becomes Adjustable.",
+        "Domestic Consumers: ATL Filers are 100% exempt; Non-Filers pay 7.5% on monthly domestic bills of Rs. 25,000 or more.",
+        "How to Get Your Tax Certificate: Visit your DISCO's official web portal (LESCO, IESCO, GEPCO, MEPCO, FESCO, PESCO, or K-Electric), open 'Tax Deduction Certificate' / 'Income Tax Certificate', enter your 14-digit Reference Number (or 13-digit KE Account Number), and download the Jul–Jun annual PDF for FBR IRIS filing (Helpline: 118)."
+      ],
+      "whatChangedUr": [
+        "کمپنی صارفین: بجلی کے بل پر کٹنے والا سیکشن 235 ٹیکس 100% ایڈجسٹ ایبل (Adjustable) ہوتا ہے۔",
+        "انڈویجول / اے او پی (کمرشل و انڈسٹریل): ماہانہ 30,000 روپے تک کے بل پر سیکشن 235 منیمم (غیر قابلِ واپسی) جبکہ 30,000 سے زائد بل پر ایڈجسٹ ایبل ہے۔",
+        "گھریلو صارفین: ایکٹیو فائلر (ATL) مکمل مستثنیٰ ہیں؛ نان فائلر پر 25,000 یا زائد بل پر 7.5% انکم ٹیکس لاگو ہوتا ہے۔",
+        "سرٹیفکیٹ حاصل کرنے کا طریقہ: اپنی بجلی کمپنی (LESCO/IESCO/MEPCO/KE) کے آفیشل پورٹل پر 14 ہندسوں کا ریفرنس نمبر درج کر کے جولائی تا جون کا سالانہ ٹیکس سرٹیفکیٹ ڈاؤن لوڈ کریں (ہیلپ لائن: 118)۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Can a tenant claim Section 235 tax if the electricity meter is in the landlord's name?",
+          "qUr": "اگر بجلی کا میٹر مالک مکان کے نام ہو تو کیا کرایہ دار سیکشن 235 ٹیکس کلیم کر سکتا ہے؟",
+          "aEn": "Only if the tenant proves actual payment (via registered rent agreement and paid bills) or gets the user/occupier NTN/CNIC updated with the DISCO.",
+          "aUr": "صرف اس صورت میں جب کرایہ دار باقاعدہ کرایہ نامے اور بل کی ادائیگی کے ثبوت فراہم کرے یا ڈسکو ریکارڈ میں اپنا CNIC/NTN بطور صارف اپڈیٹ کروائے۔"
+        },
+        {
+          "qEn": "Does Commercial Section 235 tax drop if I become an ATL Filer?",
+          "qUr": "کیا فائلر بننے سے کمرشل بجلی بل پر سیکشن 235 ٹیکس ختم ہو جاتا ہے؟",
+          "aEn": "No — under Tenth Schedule Rule 10, Commercial & Industrial Section 235 rates apply equally to Filers and Non-Filers, but Filers can adjust it in their annual FBR return (above Rs. 30,000/mo or for companies).",
+          "aUr": "نہیں — کمرشل اور انڈسٹریل بل پر سیکشن 235 فائلر اور نان فائلر دونوں پر لاگو ہوتا ہے، لیکن فائلر اسے اپنے سالانہ ریٹرن میں ایڈجسٹ کر سکتے ہیں۔"
+        }
+      ]
+    },
+    "domelec": {
+      "lawCitation": "NEPRA National Uniform Tariff S.R.O. 279(I)/2026 & ITO 2001 Section 235",
+      "whatChangedEn": [
+        "All 12 DISCOs (LESCO, IESCO, MEPCO, GEPCO, FESCO, PESCO, HESCO, SEPCO, QESCO, HAZECO, TESCO & K-Electric) follow the exact same NEPRA National Uniform Tariff.",
+        "PTV Television Fee (Rs. 35/month) was abolished in July 2025.",
+        "Protected Category Rule: Applies ONLY if consumption stays <= 200 units for 6 consecutive months; exceeding 200 units even once moves the consumer to Unprotected for the next 6 months.",
+        "Adjustments & Taxes: FC Surcharge (Rs. 3.23/unit unprotected, Rs. 0.43 protected), Quarterly Tariff Adjustment (QTA ~Rs. 1.1948/unit), Monthly Fuel Adjustment (FPA/FFCA ~Rs. 2.86/unit), Electricity Duty (1.5%), 18% GST, and 7.5% Sec 235 for Non-Filers >= Rs. 25,000.",
+        "Duplicate Bill Check: Use your 14-digit Reference Number on your DISCO/PITC web bill portal (or 13-digit Account No. for K-Electric; Helpline: 118)."
+      ],
+      "whatChangedUr": [
+        "پاکستان کی تمام 12 بجلی کمپنیوں (لیسكو، میپکو، آئیسکو، کے الیکٹرک وغیرہ) کا بنیادی نیپرا ٹیرف 100% یکساں ہے۔",
+        "پی ٹی وی (TV) فیس جولائی 2025 سے مکمل ختم کر دی گئی ہے۔",
+        "پروٹیکٹڈ کیٹیگری: مسلسل 6 ماہ تک 200 یا اس سے کم یونٹس استعمال کرنے پر ملتی ہے؛ ایک ماہ بھی 200 سے زیادہ یونٹ ہونے پر صارف 6 ماہ کے لیے اَن پروٹیکٹڈ ہو جاتا ہے۔",
+        "ڈپلیکیٹ بل چیک کرنے کے لیے اپنی ڈسکو/PITC ویب سائٹ پر 14 ہندسوں کا ریفرنس نمبر درج کریں (ہیلپ لائن: 118)۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "How much is the Late Payment Surcharge (LPS) on electricity bills?",
+          "qUr": "مقررہ تاریخ کے بعد بل جمع کروانے پر کتنا سرچارج لگتا ہے؟",
+          "aEn": "5% surcharge if paid within 3 days after the due date, and 10% after 3 days (computed on electricity charges excluding FPA and government taxes).",
+          "aUr": "مقررہ تاریخ کے 3 دن کے اندر 5% اور 3 دن کے بعد 10% لیٹ پیمنٹ سرچارج لگتا ہے (یہ ایف پی اے اور حکومتی ٹیکسوں کے بغیر بنیادی بل پر لگتا ہے)۔"
+        }
+      ]
+    },
+    "commelec": {
+      "lawCitation": "NEPRA Commercial A-2 Uniform Tariff, Sales Tax Act 1990 s.3(1A) & ITO 2001 Section 235",
+      "whatChangedEn": [
+        "Below 5 kW (A-2a): Flat Rs. 37.44/unit + Rs. 1,000 fixed charge per connection.",
+        "5 kW & Above (A-2b/c): Peak Rs. 43.82 / Off-Peak Rs. 35.15 (or Single-rate Rs. 39.76) + Fixed Charge Rs. 1,250/kW on max(25% sanctioned load, MDI).",
+        "4% Further Tax Penalty: Commercial meters NOT registered for Sales Tax (STRN) pay an extra 4% Further Tax on top of 18% GST every month.",
+        "Mandatory Section 235 Income Tax: Rs. 0 (<=500), 10% (501–20,000), Rs. 1,950 + 12% (>20,000)."
+      ],
+      "whatChangedUr": [
+        "5 کلو واٹ سے کم لوڈ پر فلیٹ 37.44 روپے فی یونٹ + 1,000 روپے فکسڈ چارج؛ 5 کلو واٹ یا زائد پر پیک (43.82) / آف پیک (35.15) اور 1,250 روپے فی کلو واٹ فکسڈ چارج۔",
+        "اگر کاروبار سیلز ٹیکس (STRN) میں رجسٹرڈ نہ ہو تو ہر ماہ 18% جی ایس ٹی کے علاوہ 4% مزید (Further) ٹیکس لگتا ہے۔",
+        "کمرشل بل پر 20,000 روپے سے اوپر 1,950 روپے + 12% سیکشن 235 انکم ٹیکس لازمی کٹتا ہے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "How can a shop or office stop paying the 4% Further Tax on its electricity bill?",
+          "qUr": "دکان یا دفتر بجلی کے بل پر لگنے والے 4% مزید ٹیکس کو کیسے ختم کروا سکتا ہے؟",
+          "aEn": "By obtaining FBR Sales Tax Registration (STRN) and submitting the STRN certificate to the relevant DISCO revenue office to update the commercial meter record.",
+          "aUr": "ایف بی آر سے سیلز ٹیکس رجسٹریشن (STRN) حاصل کر کے اس کی کاپی اپنی بجلی کمپنی (DISCO) کے ریونیو آفس میں جمع کروائیں۔"
+        }
+      ]
+    },
+    "gasbill": {
+      "lawCitation": "OGRA Notified Natural Gas Domestic Tariff (SNGPL & SSGC) & Sales Tax Act 1990",
+      "whatChangedEn": [
+        "MMBTU Conversion Formula: MMBTU = (hm3 × 100 ÷ 28.17385) × GCV ÷ 1,000.",
+        "Protected Category: Applies to consumers whose winter average (Nov–Feb) is <= 0.9 hm3/month (Fixed charge Rs. 600 vs Rs. 1,500 / Rs. 3,000 for Non-Protected).",
+        "Pro-Rata Scaling: Slab limits, Fixed Charges, and Meter Rent (Rs. 40) scale proportionally with billing days (days ÷ 30).",
+        "1-Slab Benefit & Rounding: 1-slab-back benefit applies up to 4 hm3 (above 4 hm3 all consumption is billed at Rs. 4,200/MMBTU). Adds 18% GST, rounds to nearest Rs. 10, and +10% after due date.",
+        "Duplicate Bill & Helpline: Check via SNGPL / SSGC web portals using your Consumer/Account Number (Helpline: 1199)."
+      ],
+      "whatChangedUr": [
+        "گیس یونٹ فارمولہ: hm3 اور GCV سے MMBTU نکال کر اوگرا کے سلیب ریٹ لاگو کیے جاتے ہیں۔",
+        "پروٹیکٹڈ صارفین (سردیوں کی اوسط 0.9 hm3 یا کم) پر فکسڈ چارج 600 روپے، جبکہ نان پروٹیکٹڈ پر 1,500 روپے (1.5 hm3 تک) یا 3,000 روپے لاگو ہوتا ہے۔",
+        "میٹر کرایہ 40 روپے، جی ایس ٹی 18% اور مقررہ تاریخ کے بعد 10% لیٹ سرچارج لگتا ہے (SNGPL / SSGC ہیلپ لائن: 1199)۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Why does my SNGPL/SSGC gas bill jump sharply when crossing 4 hm3?",
+          "qUr": "4 hm3 سے زیادہ گیس استعمال کرنے پر بل اچانک اتنا زیادہ کیوں ہو جاتا ہے؟",
+          "aEn": "Above 4 hm3, non-protected consumers lose the 1-slab-back benefit and the entire consumption is charged at the top Rs. 4,200/MMBTU rate plus Rs. 3,000 fixed charges and 18% GST.",
+          "aUr": "4 hm3 سے تجاوز کرنے پر پچھلے سلیب کی رعایت ختم ہو جاتی ہے اور پوری کھپت پر 4,200 روپے فی MMBTU، 3,000 روپے فکسڈ چارجز اور 18% جی ایس ٹی لگتا ہے۔"
+        }
+      ]
+    },
+    "solar": {
+      "lawCitation": "NEPRA Prosumer Regulations 2026 (9 Feb 2026 — Net Billing) & S.R.O. 547(I)/2026 (Legacy Net Metering)",
+      "whatChangedEn": [
+        "Net Billing (New Connections from 9 Feb 2026): Imported units are billed at full retail Peak (Rs. 46.85) & Off-Peak (Rs. 34.53) rates, while exported solar units are credited separately at the national buyback rate (~Rs. 10/unit).",
+        "Legacy Net Metering (Existing Contracts under S.R.O. 547(I)/2026): Exported units first offset Off-Peak imports 1:1, then Peak imports; net surplus credits at ~Rs. 26/unit.",
+        "Fixed Load Charges: Applied on 50% of sanctioned load (Rs. 675/kW) regardless of solar exports.",
+        "Application Process: Install through an AEDB-certified vendor, apply to your DISCO for a bi-directional Green Meter, and sign the Distributed Generation Agreement."
+      ],
+      "whatChangedUr": [
+        "نیٹ بلنگ (9 فروری 2026 سے نئے کنکشنز): درآمدی یونٹس پورے پیک (46.85) اور آف پیک (34.53) ریٹ پر چارج ہوتے ہیں جبکہ ایکسپورٹ یونٹس کا الگ بائی بیک کریڈٹ (~10 روپے فی یونٹ) ملتا ہے۔",
+        "پرانا نیٹ میٹرنگ (S.R.O. 547(I)/2026 کے تحت محفوظ معاہدے): ایکسپورٹ یونٹس پہلے آف پیک اور پھر پیک امپورٹ یونٹس سے 1:1 منہا ہوتے ہیں اور اضافی یونٹس پر ~26 روپے کریڈٹ ملتا ہے۔",
+        "گرین میٹر لگوانے کے لیے AEDB سرٹیفائیڈ وینڈر کے ذریعے اپنی ڈسکو میں درخواست اور ایگریمنٹ جمع کروایا جاتا ہے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Are existing Net Metering users forced onto the new Feb 2026 Net Billing regime?",
+          "qUr": "کیا پرانے سولر نیٹ میٹرنگ صارفین پر بھی فروری 2026 کا نیا نیٹ بلنگ نظام لاگو ہو گا؟",
+          "aEn": "Existing licensed agreements remain protected under S.R.O. 547(I)/2026 until the expiry of their current contract term, whereas new applications from 9 Feb 2026 fall under Net Billing.",
+          "aUr": "پرانے لائسنس یافتہ معاہدے S.R.O. 547(I)/2026 کے تحت اپنی موجودہ مدت مکمل ہونے تک محفوظ ہیں، جبکہ 9 فروری 2026 کے بعد نئی درخواستوں پر نیٹ بلنگ لاگو ہے۔"
+        }
+      ]
+    },
+    "construction": {
+      "lawCitation": "Lahore / Islamabad Market Construction Rates (2026) & DHA / LDA Building Bylaws",
+      "whatChangedEn": [
+        "2026 Grey Structure Rate: Rs. 2,800 – Rs. 4,200/sq ft (covers excavation, foundation, Grade-60 steel, brickwork, lintel, RCC slab, plaster & conduits).",
+        "2026 Complete Turnkey Rate: Rs. 6,500 – Rs. 10,200+/sq ft depending on local vs imported finishes.",
+        "DHA & Gated Society Margin: Projects in DHA/Bahria typically run 5–8% higher due to strict bylaws."
+      ],
+      "whatChangedUr": [
+        "2026 گرے اسٹرکچر ریٹ: 2,800 سے 4,200 روپے فی مربع فٹ۔",
+        "2026 مکمل ٹرن کی ریٹ: 6,500 سے 10,200+ روپے فی مربع فٹ۔",
+        "ٹھیکیدار سے معاہدہ کرتے وقت ہمیشہ تحریری BOQ اور مرحلہ وار ادائیگی کا قانونی معاہدہ کروائیں۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Is construction cost calculated on plot area or covered area?",
+          "qUr": "تعمیر کی لاگت پلاٹ کے رقبے پر نکلتی ہے یا کورڈ ایریا پر؟",
+          "aEn": "Always on total covered area across all floors (e.g., a 5 Marla double-storey house has ~1,950 sq ft covered area on a 1,125 sq ft plot).",
+          "aUr": "ہمیشہ تمام منزلوں کے مجموعی کورڈ ایریا پر نکلتی ہے (مثلاً 5 مرلہ ڈبل اسٹوری گھر کا کورڈ ایریا تقریباً 1,950 مربع فٹ ہوتا ہے)۔"
+        }
+      ]
+    },
+    "passportid": {
+      "lawCitation": "DGIP Mandatory e-Passport Tariff (2026), NADRA Pak-ID & Punjab Traffic Police",
+      "whatChangedEn": [
+        "Mandatory e-Passport Transition: DGIP completely discontinued legacy MRP for fresh ordinary applications.",
+        "Ordinary e-Passport Fees (Normal / Urgent): 36-Page 5-Yr Rs. 9,000 / 15,000; 10-Yr Rs. 13,500 / 22,500; 72-Page 5-Yr Rs. 16,500 / 27,000; 10-Yr Rs. 24,750 / 40,500.",
+        "NADRA Smart CNIC: Normal Rs. 750, Urgent Rs. 1,500, Executive Rs. 2,500; FRC Rs. 1,000 / Rs. 2,000."
+      ],
+      "whatChangedUr": [
+        "پاکستان میں نئے پاسپورٹ کے لیے ای پاسپورٹ (e-Passport) لازمی کر دیا گیا ہے: 36 صفحات 5 سال نارمل 9,000 اور ارجنٹ 15,000 روپے۔",
+        "نادرا سمارٹ شناختی کارڈ: نارمل 750، ارجنٹ 1,500 اور ایگزیکٹو 2,500 روپے؛ FRC ایک ہزار یا دو ہزار روپے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "How much is Smart NICOP for Overseas Pakistanis?",
+          "qUr": "اوورسیز پاکستانیز کے لیے سمارٹ NICOP کی فیس کتنی ہے؟",
+          "aEn": "Zone A (US/UK/EU/CA/AU): $39 Normal, $57 Urgent, $75 Executive. Zone B (Gulf/Middle East): $20 Normal, $30 Urgent, $40 Executive.",
+          "aUr": "زون A (امریکہ/برطانیہ/یورپ/کینیڈا): 39$ نارمل، 57$ ارجنٹ، 75$ ایگزیکٹو؛ زون B (خلیجی ممالک): 20$، 30$، 40$۔"
+        }
+      ]
+    },
+    "tollchallan": {
+      "lawCitation": "National Highway Authority (NHA) 2026 Motorway Tariff & Punjab Provincial Motor Vehicles Ordinance",
+      "whatChangedEn": [
+        "M-2 (Lahore – Islamabad Full Length): Car Rs. 1,430 (Return Rs. 2,860), Wagon Rs. 2,390, Coaster Rs. 3,350, Bus Rs. 4,770, Truck Rs. 6,210, Articulated Trailer Rs. 7,980.",
+        "M-Tag Requirement: Vehicles without M-Tag face higher cash-lane surcharges or restricted entry on M-1 and M-2."
+      ],
+      "whatChangedUr": [
+        "M-2 لاہور تا اسلام آباد یک طرفہ ٹول: کار 1,430 روپے (واپسی سمیت 2,860)، ویگن 2,390، کوسٹر 3,350، بس 4,770 اور ٹرک 6,210 روپے۔",
+        "موٹر وے پر ایم ٹیگ (M-Tag) کے بغیر کیش لین پر اضافی چارجز یا داخلے پر پابندی ہو سکتی ہے۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "Does M-2 toll depend on entry and exit interchanges?",
+          "qUr": "کیا M-2 ٹول انٹرچینج کے فاصلے کے حساب سے کم یا زیادہ ہوتا ہے؟",
+          "aEn": "Yes — Rs. 1,430 is for the full 375 km Lahore–Islamabad journey; intermediate exits charge proportionally.",
+          "aUr": "جی ہاں — 1,430 روپے کار کا مکمل لاہور تا اسلام آباد ریٹ ہے؛ درمیانی انٹرچینجز پر فاصلے کے مطابق کم ٹول چارج ہوتا ہے۔"
+        }
+      ]
+    },
+    "inflation": {
+      "lawCitation": "Pakistan Bureau of Statistics (PBS) Historical Annual Consumer Price Index (CPI 1990–2026)",
+      "whatChangedEn": [
+        "Covers 36 years of Pakistan PKR purchasing power (1990 to 2026) using PBS CPI series.",
+        "Useful for legal damages valuation, long-term lease escalations, and historical property/salary comparisons."
+      ],
+      "whatChangedUr": [
+        "پاکستان ادارہ شماریات (PBS) کے 1990 سے 2026 تک کے 36 سالہ CPI انڈیکس پر مبنی۔",
+        "قانونی معاہدوں، کرایہ بڑھانے کی شقوں، اور پرانی پراپرٹی یا تنخواہ کی آج کی حقیقی قدر معلوم کرنے کے لیے مفید۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "How is historical purchasing power calculated?",
+          "qUr": "پرانی رقم کی آج کی قیمت کیسے نکالی جاتی ہے؟",
+          "aEn": "Formula: Equivalent Value = Original Amount × (CPI of Target Year ÷ CPI of Starting Year).",
+          "aUr": "فارمولہ: آج کی رقم = پرانی رقم × (موجودہ سال کا CPI ÷ پرانے سال کا CPI)۔"
+        }
+      ]
+    },
+    "domicile": {
+      "lawCitation": "Pakistan Citizenship Rules 1952 (Rule 23 — Form P & Form P-I), Punjab e-Khidmat Markaz, ICT Administration, KP RTPS & Commissioner Karachi",
+      "whatChangedEn": [
+        "Governing Law (Rule 23, Pakistan Citizenship Rules 1952): Requires at least 1 year of ordinary residence in the district with intent to reside permanently. Applied on Form P with sworn affidavit; issued on Form P-I.",
+        "Punjab Procedure (Rs. 200): Prepare originals/copies (CNIC or B-Form + parent CNIC, residence proof, sworn affidavit on e-Stamp paper). Apply in person at district e-Khidmat Markaz; Rs. 200 DC challan is paid online.",
+        "Islamabad / ICT Procedure (Rs. 200, ~7 days): CNIC must be >= 1 year old + >= 1-year-old ICT residence proof (allotment, registry, lease + owner CNIC, or UC certificate) + utility bill + NOC if dual address. Appear in person at ICT Citizen Facilitation Centre.",
+        "Khyber Pakhtunkhwa Procedure (Rs. 220, 5–7 working days): Deposit Rs. 200 at National Bank (NBP) + Rs. 20 form. Submit attested form, affidavit, 2 photos, matric certificate & parents' CNICs at DC Office; verified via Patwari & Police.",
+        "Sindh / Karachi Procedure (Rs. 600, 3 working days): Apply and pay Rs. 600 at Commissioner Karachi Domicile/PRC counter (ask for an itemised receipt)."
+      ],
+      "whatChangedUr": [
+        "قانونی بنیاد (پاکستان سٹیزن شپ رولز 1952، رول 23): ڈومیسائل کے لیے ضلع میں کم از کم 1 سال مستقل رہائش ضروری ہے؛ درخواست فارم P اور حلف نامے پر دی جاتی ہے اور سرٹیفکیٹ فارم P-I پر جاری ہوتا ہے۔",
+        "پنجاب (200 روپے): ضلعی ای خدمت مرکز میں اصل دستاویزات اور ای اسٹامپ حلف نامے کے ساتھ درخواست دیں۔",
+        "اسلام آباد (200 روپے، 7 دن): 1 سال پرانا شناختی کارڈ اور رہائشی ثبوت + یوٹیلیٹی بل + NOC (اگر دوسرا پتہ ہو) کے ساتھ ICT سینٹر میں خود پیش ہوں۔",
+        "خیبرپختونخوا (220 روپے، 5–7 دن): NBP میں 200 روپے چالان + 20 روپے فارم؛ DC آفس میں پٹواری و پولیس تصدیق۔",
+        "سندھ / کراچی (600 روپے، 3 دن): کمشنر کراچی ڈومیسائل/PRC کاؤنٹر پر 600 روپے فیس۔"
+      ],
+      "faqs": [
+        {
+          "qEn": "What is the domicile fee in Punjab?",
+          "qUr": "پنجاب میں ڈومیسائل کی سرکاری فیس کتنی ہے؟",
+          "aEn": "Rs. 200 per certificate, paid online at an e-Khidmat Markaz. Stamp paper for the affidavit, attestation, photos, and photocopies are extra.",
+          "aUr": "پنجاب میں سرکاری فیس 200 روپے ہے جو ای خدمت مرکز میں آن لائن ادا ہوتی ہے۔ ای اسٹامپ حلف نامہ، تصدیق اور کاپیاں الگ ہیں۔"
+        },
+        {
+          "qEn": "How long must I live in a district to obtain its domicile?",
+          "qUr": "کسی ضلع کا ڈومیسائل بنوانے کے لیے وہاں کتنی مدت رہائش ضروری ہے؟",
+          "aEn": "At least 1 year under Rule 23 of the Pakistan Citizenship Rules 1952, with permanent intent.",
+          "aUr": "پاکستان سٹیزن شپ رولز 1952 کے رول 23 کے تحت مستقل رہائش کی نیت کے ساتھ کم از کم 1 سال رہائش ضروری ہے۔"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "SECP Company Registration Fee Schedule (Seventh Schedule, Companies Act 2017)",
+    "authority": "Securities and Exchange Commission of Pakistan (SECP eZfile)",
+    "notes": "Government challan fees for Pvt Ltd / SMC / Public Ltd company incorporation. Excludes minor 1Bill/bank charges and professional legal fees."
+  },
+  "nameReservation": {
+    "online": 1000,
+    "physical": 2000
+  },
+  "incorporation": {
+    "baseCapitalThreshold": 100000,
+    "incrementStep": 100000,
+    "incrementFee": 932,
+    "onlineBaseFee": 6655,
+    "physicalBaseFee": 12100
+  }
+}

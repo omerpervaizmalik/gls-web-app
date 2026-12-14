@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Pakistan Super Tax on High Earning Persons (Section 4C)",
+    "authority": "Income Tax Ordinance, 2001 — Section 4C",
+    "notes": "Super Tax applies on the ENTIRE Section 4C income (not marginal) once a threshold is exceeded. Exporters with >80% realized export turnover may qualify for exemption in FY 2026-27."
+  },
+  "specifiedSectors": [
+    { "id": "general", "label": "General Sector (Companies, AOPs, Individuals)" },
+    { "id": "banking", "label": "Banking Company" },
+    { "id": "oil_gas_ep", "label": "Oil & Gas Exploration & Production (E&P)" },
+    { "id": "fertilizer", "label": "Fertilizer Manufacturing" }
+  ],
+  "years": {
+    "2026-27": {
+      "label": "FY 2026-27 (Tax Year 2027)",
+      "financeAct": "Finance Act 2026",
+      "generalThreshold": 500000000,
+      "generalRate": 0.08,
+      "specifiedThreshold": 150000000,
+      "specifiedRate": 0.10
+    },
+    "2025-26": {
+      "label": "FY 2025-26 (Tax Year 2026)",
+      "financeAct": "Finance Act 2025",
+      "specifiedThreshold": 150000000,
+      "specifiedRate": 0.10,
+      "generalBands": [
+        { "min": 0, "max": 150000000, "rate": 0 },
+        { "min": 150000000, "max": 200000000, "rate": 0.01 },
+        { "min": 200000000, "max": 250000000, "rate": 0.015 },
+        { "min": 250000000, "max": 300000000, "rate": 0.025 },
+        { "min": 300000000, "max": 350000000, "rate": 0.035 },
+        { "min": 350000000, "max": 400000000, "rate": 0.055 },
+        { "min": 400000000, "max": 500000000, "rate": 0.075 },
+        { "min": 500000000, "max": null, "rate": 0.10 }
+      ]
+    }
+  }
+}

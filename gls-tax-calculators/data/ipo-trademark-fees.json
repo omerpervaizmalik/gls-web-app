@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "IPO-Pakistan Trademark Registration Official Fee Schedule",
+    "authority": "Intellectual Property Organization of Pakistan (IPO-Pakistan)",
+    "notes": "Single-class filing system: fees apply per mark per Nice Classification class. Excludes attorney/legal service fees."
+  },
+  "forms": {
+    "tm55_search": {
+      "code": "TM-55",
+      "label": "Preliminary Trademark Search (Optional)",
+      "feePerClass": 1000,
+      "stage": "upfront"
+    },
+    "tm1_application": {
+      "code": "TM-1",
+      "label": "Trademark Registration Application",
+      "feePerClass": 3000,
+      "stage": "upfront"
+    },
+    "tm11_certificate": {
+      "code": "TM-11",
+      "label": "Registration Certificate Issuance (Post-Publication)",
+      "feePerClass": 9000,
+      "stage": "final"
+    }
+  }
+}

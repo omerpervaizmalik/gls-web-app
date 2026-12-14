@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Group C — Pakistan Labor Law: Gratuity, Minimum Wage, EOBI & Government Pension",
+    "authority": "Industrial & Commercial Employment (Standing Orders) Ordinance, EOB Act 1976 & Civil Pension Rules"
+  },
+  "minimumWages2026": {
+    "punjab": { "label": "Punjab", "monthly": 40000 },
+    "sindh": { "label": "Sindh", "monthly": 43000 },
+    "islamabad": { "label": "Islamabad (ICT / Federal)", "monthly": 40700 },
+    "kpk": { "label": "Khyber Pakhtunkhwa", "monthly": 40000 },
+    "balochistan": { "label": "Balochistan", "monthly": 40000 }
+  },
+  "eobi": {
+    "employerRate": 0.05,
+    "employeeRate": 0.01,
+    "minMonthlyPension": 11500
+  },
+  "gratuity": {
+    "daysPerMonthDivisor": 26,
+    "daysPerYearGrant": 30,
+    "roundUpMonthsThreshold": 6
+  },
+  "commutationAgeFactors": {
+    "45": 24.5116,
+    "50": 20.5059,
+    "55": 16.3735,
+    "56": 15.5454,
+    "57": 14.7252,
+    "58": 13.9147,
+    "59": 13.1160,
+    "60": 12.3719
+  }
+}

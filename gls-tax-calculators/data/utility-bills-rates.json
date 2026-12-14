@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Pakistan Utility Bills & Energy Tariff Schedules (NEPRA 2026, OGRA & Section 235)",
+    "authority": "NEPRA S.R.O. 279(I)/2026, NEPRA Prosumer Regulations 2026, OGRA Gas Tariff & ITO 2001 Sec 235",
+    "notes": "All 12 DISCOs share the NEPRA national uniform tariff. PTV fee was abolished in July 2025."
+  },
+  "discos": [
+    "LESCO (Lahore)", "IESCO (Islamabad)", "MEPCO (Multan)", "GEPCO (Gujranwala)",
+    "FESCO (Faisalabad)", "PESCO (Peshawar)", "HESCO (Hyderabad)", "SEPCO (Sukkur)",
+    "QESCO (Quetta)", "HAZECO (Hazara)", "TESCO (Tribal)", "K-Electric (Karachi)"
+  ],
+  "domesticElectricity": {
+    "defaultFpa": 2.86,
+    "defaultQta": 1.1948,
+    "fcUnprotected": 3.23,
+    "fcProtected": 0.43,
+    "dutyRate": 0.015,
+    "gstRate": 0.18,
+    "nonFiler235Threshold": 25000,
+    "nonFiler235Rate": 0.075,
+    "lifelineRates": { "upto50": 3.95, "51to100": 7.74 },
+    "protectedSlabs": [
+      { "max": 100, "rate": 10.54, "fixedPerKw": 200 },
+      { "max": 200, "rate": 13.01, "fixedPerKw": 300 }
+    ],
+    "unprotectedSlabs": [
+      { "max": 100, "rate": 22.44, "fixedPerKw": 200 },
+      { "max": 200, "rate": 28.91, "fixedPerKw": 300 },
+      { "max": 300, "rate": 33.10, "fixedPerKw": 375 },
+      { "max": 400, "rate": 37.99, "fixedPerKw": 400 },
+      { "max": 500, "rate": 40.20, "fixedPerKw": 500 },
+      { "max": 600, "rate": 41.62, "fixedPerKw": 600 },
+      { "max": 700, "rate": 42.76, "fixedPerKw": 675 },
+      { "max": null, "rate": 47.69, "fixedPerKw": 675 }
+    ]
+  },
+  "commercialElectricity": {
+    "under5kwRate": 37.44,
+    "under5kwFixed": 1000,
+    "over5kwSingleRate": 39.76,
+    "over5kwPeakRate": 43.82,
+    "over5kwOffPeakRate": 35.15,
+    "over5kwFixedPerKw": 1250,
+    "furtherTaxRate": 0.04,
+    "fcRate": 3.23,
+    "gstRate": 0.18
+  },
+  "gasOgra": {
+    "defaultGcv": 942,
+    "meterRent30Days": 40,
+    "gstRate": 0.18,
+    "protectedFixed30Days": 600,
+    "nonProtectedFixedLow": 1500,
+    "nonProtectedFixedHigh": 3000,
+    "protectedSlabs": [
+      { "maxHm3": 0.25, "ratePerMmbtu": 200 },
+      { "maxHm3": 0.50, "ratePerMmbtu": 250 },
+      { "maxHm3": 0.60, "ratePerMmbtu": 300 },
+      { "maxHm3": 0.90, "ratePerMmbtu": 350 }
+    ],
+    "nonProtectedSlabs": [
+      { "maxHm3": 0.25, "ratePerMmbtu": 500 },
+      { "maxHm3": 0.60, "ratePerMmbtu": 850 },
+      { "maxHm3": 1.00, "ratePerMmbtu": 1250 },
+      { "maxHm3": 1.50, "ratePerMmbtu": 1450 },
+      { "maxHm3": 2.00, "ratePerMmbtu": 1900 },
+      { "maxHm3": 3.00, "ratePerMmbtu": 3300 },
+      { "maxHm3": 4.00, "ratePerMmbtu": 3800 },
+      { "maxHm3": null, "ratePerMmbtu": 4200 }
+    ]
+  },
+  "solar": {
+    "peakImportRate": 46.85,
+    "offPeakImportRate": 34.53,
+    "fixedPerHalfKw": 675,
+    "defaultNetBillingBuyback": 10,
+    "defaultNetMeteringBuyback": 26
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Pakistan FBR Withholding Tax Rate Card (FY 2026-27 — Updated under Finance Act 2026)",
+    "authority": "Income Tax Ordinance, 2001 (First Schedule & Tenth Schedule Rule 1: +100% Non-ATL / +200% Sec 231B)",
+    "lastUpdated": "2026-06-30"
+  },
+  "sections": [
+    { "id": "153-1-a-company", "section": "153(1)(a)", "category": "Goods", "label": "Supply of Goods — Company", "mode": "flat", "filerRate": 0.05, "nonFilerRate": 0.10, "nature": "Minimum Tax" },
+    { "id": "153-1-a-ind-aop", "section": "153(1)(a)", "category": "Goods", "label": "Supply of Goods — Individual / AOP", "mode": "flat", "filerRate": 0.055, "nonFilerRate": 0.11, "nature": "Minimum Tax" },
+    { "id": "153-1-a-commodities", "section": "153(1)(a)", "category": "Goods", "label": "Sale of Rice, Cottonseed & Edible Oils", "mode": "flat", "filerRate": 0.015, "nonFilerRate": 0.03, "nature": "Minimum Tax" },
+    { "id": "153-1-a-toll-co", "section": "153(1)(a)", "category": "Goods", "label": "Toll Manufacturing — Company", "mode": "flat", "filerRate": 0.09, "nonFilerRate": 0.18, "nature": "Minimum Tax" },
+    { "id": "153-1-a-toll-ind", "section": "153(1)(a)", "category": "Goods", "label": "Toll Manufacturing — Individual / AOP", "mode": "flat", "filerRate": 0.11, "nonFilerRate": 0.22, "nature": "Minimum Tax" },
+    { "id": "153-1-b-it-transport", "section": "153(1)(b)", "category": "Services", "label": "IT & IT-Enabled Services (ITeS)", "mode": "flat", "filerRate": 0.04, "nonFilerRate": 0.08, "nature": "Minimum Tax" },
+    { "id": "153-1-b-listed", "section": "153(1)(b)", "category": "Services", "label": "Listed Services (Transport, Courier, Hotel, Security, Car Rental)", "mode": "flat", "filerRate": 0.07, "nonFilerRate": 0.14, "nature": "Minimum Tax (Raised in FA 2026)" },
+    { "id": "153-1-b-professionals", "section": "153(1)(b)", "category": "Services", "label": "Independent Professionals (Lawyer, Doctor, Architect, CA, Dev)", "mode": "flat", "filerRate": 0.15, "nonFilerRate": 0.30, "nature": "Minimum Tax (New FA 2026 line)" },
+    { "id": "153-1-b-advertising", "section": "153(1)(b)", "category": "Services", "label": "Electronic & Print Media Advertising", "mode": "flat", "filerRate": 0.015, "nonFilerRate": 0.03, "nature": "Minimum Tax" },
+    { "id": "153-1-b-company", "section": "153(1)(b)", "category": "Services", "label": "General / Any Other Services", "mode": "flat", "filerRate": 0.14, "nonFilerRate": 0.28, "nature": "Minimum Tax (Cut from 15% in FA 2026)" },
+    { "id": "153-1-c-company", "section": "153(1)(c)", "category": "Contracts", "label": "Execution of Contracts — Company", "mode": "flat", "filerRate": 0.075, "nonFilerRate": 0.15, "nature": "Minimum Tax" },
+    { "id": "153-1-c-ind-aop", "section": "153(1)(c)", "category": "Contracts", "label": "Execution of Contracts — Individual / AOP", "mode": "flat", "filerRate": 0.08, "nonFilerRate": 0.16, "nature": "Minimum Tax" },
+    { "id": "153-2A-card", "section": "153(2A)", "category": "E-Commerce", "label": "Online Sale Paid via Card / Wallet / Bank", "mode": "flat", "filerRate": 0.01, "nonFilerRate": 0.02, "nature": "Final (Adjustable if turnover > Rs. 200M)" },
+    { "id": "153-2A-cod", "section": "153(2A)", "category": "E-Commerce", "label": "Online Sale Paid via Cash on Delivery (COD)", "mode": "flat", "filerRate": 0.02, "nonFilerRate": 0.04, "nature": "Final (Adjustable if turnover > Rs. 200M)" },
+    { "id": "154-goods-export", "section": "154", "category": "Exports", "label": "Export of Goods (Realized Proceeds)", "mode": "flat", "filerRate": 0.0125, "nonFilerRate": 0.0125, "nature": "Minimum Tax" },
+    { "id": "154A-pseb", "section": "154A", "category": "Exports", "label": "Export of IT & ITeS Services (PSEB Registered — Extended to TY 2029)", "mode": "flat", "filerRate": 0.0025, "nonFilerRate": 0.0025, "nature": "Final Tax (subject to PSEB & ATL compliance)" },
+    { "id": "154A-other", "section": "154A", "category": "Exports", "label": "Export of Services (Non-PSEB / General)", "mode": "flat", "filerRate": 0.01, "nonFilerRate": 0.01, "nature": "Final Tax" },
+    { "id": "154B-digital", "section": "154B", "category": "Digital", "label": "YouTube, Facebook, TikTok & Digital Platform Income", "mode": "flat", "filerRate": 0.05, "nonFilerRate": 0.10, "nature": "Minimum Tax" },
+    { "id": "155-company", "section": "155", "category": "Rent", "label": "Rent of Immovable Property — Company Landlord", "mode": "flat", "filerRate": 0.15, "nonFilerRate": 0.30, "nature": "Adjustable" },
+    {
+      "id": "155-ind-aop",
+      "section": "155",
+      "category": "Rent",
+      "label": "Rent of Immovable Property — Individual / AOP (Annual Gross Rent)",
+      "mode": "slab",
+      "nonFilerMultiplier": 2,
+      "slabs": [
+        { "min": 0, "max": 300000, "fixed": 0, "rate": 0 },
+        { "min": 300000, "max": 600000, "fixed": 0, "rate": 0.05 },
+        { "min": 600000, "max": 2000000, "fixed": 15000, "rate": 0.10 },
+        { "min": 2000000, "max": null, "fixed": 155000, "rate": 0.25 }
+      ],
+      "nature": "Adjustable (deducted by prescribed tenant)"
+    },
+    { "id": "231AB-cash", "section": "231AB", "category": "Banking", "label": "Cash Withdrawal from Bank (Aggregate > Rs. 50,000 / Day)", "mode": "threshold_flat", "threshold": 50000, "filerRate": 0, "nonFilerRate": 0.008, "nature": "Adjustable (Non-Filers only on full amount > Rs. 50,000/day)" },
+    { "id": "233-brokerage", "section": "233", "category": "Commission", "label": "Brokerage & Commission (General)", "mode": "flat", "filerRate": 0.12, "nonFilerRate": 0.24, "nature": "Minimum Tax" },
+    { "id": "233-ad-agent", "section": "233", "category": "Commission", "label": "Advertising Agent Commission", "mode": "flat", "filerRate": 0.10, "nonFilerRate": 0.20, "nature": "Minimum Tax" },
+    { "id": "235-home-elec", "section": "235", "category": "Utilities", "label": "Domestic Electricity Bill (>= Rs. 25,000 / Month)", "mode": "threshold_flat", "threshold": 24999, "filerRate": 0, "nonFilerRate": 0.075, "nature": "Adjustable / Minimum (Non-Filers only)" },
+    { "id": "236-telecom", "section": "236", "category": "Telecom", "label": "Mobile Load, Prepaid Card & Internet Bills", "mode": "flat", "filerRate": 0.15, "nonFilerRate": 0.15, "nature": "Adjustable Advance Tax" },
+    { "id": "236A-auction-goods", "section": "236A", "category": "Auctions", "label": "Purchase of Goods at Public Auction", "mode": "flat", "filerRate": 0.10, "nonFilerRate": 0.20, "nature": "Adjustable" },
+    { "id": "236A-auction-prop", "section": "236A", "category": "Auctions", "label": "Purchase of Property at Public Auction", "mode": "flat", "filerRate": 0.05, "nonFilerRate": 0.10, "nature": "Adjustable" },
+    { "id": "236C-property-sale", "section": "236C", "category": "Property", "label": "Sale / Transfer of Immovable Property (Seller)", "mode": "flat", "filerRate": 0.0275, "nonFilerRate": 0.115, "nature": "Adjustable / Depends" },
+    { "id": "236CB-wedding", "section": "236CB", "category": "Events", "label": "Wedding Hall, Marquee or Function Bill", "mode": "flat", "filerRate": 0.10, "nonFilerRate": 0.20, "nature": "Adjustable" },
+    { "id": "236K-property-purchase", "section": "236K", "category": "Property", "label": "Purchase of Immovable Property (Buyer — Up to Rs. 50M)", "mode": "flat", "filerRate": 0.0125, "nonFilerRate": 0.105, "nature": "Adjustable Advance Tax" },
+    { "id": "236Y-foreign-card", "section": "236Y", "category": "Banking", "label": "International Payments via Debit / Credit Card", "mode": "flat", "filerRate": 0.005, "nonFilerRate": 0.01, "nature": "Adjustable" }
+  ]
+}

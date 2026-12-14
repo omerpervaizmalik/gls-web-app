@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Group B — Punjab Stamp Duty, Annual Property Tax, Land Units & NADRA/MOFA/HEC Attestation Fees",
+    "authority": "Punjab Stamp Act, Provincial Excise, NADRA, MOFA Pakistan & HEC"
+  },
+  "punjabStampDuty": {
+    "saleDeedRate": 0.01,
+    "bayanaFixed": 3000,
+    "poaFixed": 1800,
+    "affidavitFixed": 300,
+    "mouFixed": 500,
+    "rentShortTermRate": 0.0325,
+    "rentLongTermRate": 0.0525,
+    "rentAdvanceRate": 0.02
+  },
+  "landUnits": {
+    "marlaSqFtStandards": {
+      "225": "225 sq ft (DHA / Bahria / LDA / Modern Societies)",
+      "250": "250 sq ft (Islamabad / CDA Standard)",
+      "272.25": "272.25 sq ft (Revenue / Fard / Traditional)"
+    },
+    "sqFtPerAcre": 43560,
+    "acresPerMurabba": 25,
+    "marlaPerKanal": 20,
+    "sqFtPerGaz": 9,
+    "sqFtPerSqMeter": 10.7639104
+  },
+  "attestationFees": {
+    "nadraSuccession": {
+      "under100k": 10000,
+      "standard": 20000,
+      "sindh": 22000,
+      "duplicateOrAmended": 5000
+    },
+    "mofaApostille": {
+      "personal": 3000,
+      "educational": 3000,
+      "legal": 4500,
+      "commercial": 12000
+    },
+    "hecAttestation": {
+      "original": 1000,
+      "photocopy": 700,
+      "urgentSurcharge": 3000
+    },
+    "policeCertificate": {
+      "punjab": 500,
+      "islamabad": 500,
+      "overseasUrgent": 2000
+    }
+  }
+}

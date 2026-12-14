@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@calculators/*": ["./gls-tax-calculators/*"]
+    }
+  }
+}

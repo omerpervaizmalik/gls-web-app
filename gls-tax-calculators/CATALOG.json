@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "Get Legal Solution",
+    "nameUr": "گیٹ لیگل سلوشن",
+    "domain": "https://www.getlegalsolution.com",
+    "location": "Plot 520, Pak Block, Allama Iqbal Town, Lahore, Pakistan",
+    "bilingualTypography": {
+      "enabled": true,
+      "urduFontFamily": "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Alvi Nastaleeq', serif",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap",
+      "urduLineHeight": 2.15
+    }
+  },
+  "taxYearsSupported": ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23", "2021-22"],
+  "inflationYearsSupported": "1990–2026 (PBS CPI)",
+  "referenceGuidesFile": "data/reference-guides.json",
+  "lastVerified": "2026-12-13",
+  "totalImplemented": 49,
+  "portalTabs": [
+    {
+      "id": "tax-legal",
+      "title": "Tax, Corporate & Legal",
+      "titleUr": "ٹیکس، کارپوریٹ اور قانونی",
+      "count": 23,
+      "categoryIds": ["income-tax", "corporate-wht", "registrations-docs", "customs-pta", "labor-hr", "legal-islamic"]
+    },
+    {
+      "id": "property-portal",
+      "title": "Property & Construction",
+      "titleUr": "پراپرٹی، کنسٹرکشن اور زمین",
+      "count": 8,
+      "categoryIds": ["property-tax", "property-land-build"]
+    },
+    {
+      "id": "utility-bills",
+      "title": "Utility Bills & Solar",
+      "titleUr": "بجلی، گیس اور سولر بلز",
+      "count": 5,
+      "categoryIds": ["utility-bills"]
+    },
+    {
+      "id": "daily-life",
+      "title": "Daily Life, Docs & Money",
+      "titleUr": "روزمرہ، دستاویزات، گاڑیاں اور پیسے",
+      "count": 13,
+      "categoryIds": ["daily-vehicles", "daily-docs", "daily-money"]
+    }
+  ],
+  "calculators": [
+    { "id": "salary", "portalTab": "tax-legal", "category": "income-tax", "slug": "/calculators/salary-tax-calculator", "title": "Salary Income Tax (2021–27)", "titleUr": "تنخواہ پر انکم ٹیکس کیلکولیٹر", "engine": "engines/salary.js", "status": "implemented" },
+    { "id": "net2gross", "portalTab": "tax-legal", "category": "income-tax", "slug": "/calculators/net-to-gross-salary-calculator", "title": "Net to Gross Salary", "titleUr": "نیٹ سے گراس تنخواہ کیلکولیٹر", "engine": "engines/salary.js", "status": "implemented" },
+    { "id": "business", "portalTab": "tax-legal", "category": "income-tax", "slug": "/calculators/business-income-tax-calculator", "title": "Business & AOP Income Tax", "titleUr": "کاروبار اور اے او پی انکم ٹیکس کیلکولیٹر", "engine": "engines/business.js", "status": "implemented" },
+    { "id": "nonfiler", "portalTab": "tax-legal", "category": "income-tax", "slug": "/calculators/non-filer-tax-calculator", "title": "Non-Filer vs Filer Penalty", "titleUr": "نان فائلر بمقابلہ فائلر سالانہ نقصان", "engine": "engines/group-a-tax-extended.js", "status": "implemented" },
+    { "id": "rental", "portalTab": "tax-legal", "category": "income-tax", "slug": "/calculators/rental-income-tax-calculator", "title": "Rental Income Tax (15 & 155)", "titleUr": "کرایہ کی آمدن پر ٹیکس", "engine": "engines/rental.js", "status": "implemented" },
+    { "id": "wht", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/withholding-tax-calculator", "title": "Withholding Tax & 2026-27 Rate Card", "titleUr": "ودہولڈنگ ٹیکس ریٹ کارڈ", "engine": "engines/withholding.js", "status": "implemented" },
+    { "id": "gst", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/sales-tax-calculator", "title": "Sales Tax / GST & Provincial Services", "titleUr": "سیلز ٹیکس اور صوبائی سروسز ٹیکس", "engine": "engines/sales-tax.js", "status": "implemented" },
+    { "id": "supertax", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/super-tax-calculator", "title": "Super Tax (Section 4C)", "titleUr": "سپر ٹیکس (سیکشن 4C)", "engine": "engines/super-tax.js", "status": "implemented" },
+    { "id": "freelancer", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/freelancer-tax-calculator", "title": "Freelancer & IT Export (154A)", "titleUr": "فری لانسر اور آئی ٹی ایکسپورٹ ٹیکس", "engine": "engines/freelancer.js", "status": "implemented" },
+    { "id": "sharescgt", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/psx-shares-cgt-calculator", "title": "PSX Shares CGT (37A)", "titleUr": "اسٹاک مارکیٹ شیئرز ٹیکس", "engine": "engines/group-a-tax-extended.js", "status": "implemented" },
+    { "id": "depreciation", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/tax-depreciation-calculator", "title": "Tax Depreciation (3rd Schedule)", "titleUr": "ٹیکس ڈیپریسیشن الاؤنس", "engine": "engines/group-a-tax-extended.js", "status": "implemented" },
+    { "id": "proftax", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/punjab-professional-tax-calculator", "title": "Punjab Professional Tax", "titleUr": "پنجاب پروفیشنل ٹیکس", "engine": "engines/group-a-tax-extended.js", "status": "implemented" },
+    { "id": "ecommerce", "portalTab": "tax-legal", "category": "corporate-wht", "slug": "/calculators/daraz-shopkeepers-tax-calculator", "title": "Daraz Profit & Shopkeepers 1%", "titleUr": "دراز پرافٹ اور شاپ کیپرز ٹیکس", "engine": "engines/group-a-tax-extended.js", "status": "implemented" },
+    { "id": "secp", "portalTab": "tax-legal", "category": "registrations-docs", "slug": "/calculators/secp-fee-calculator", "title": "SECP Company Registration Fee", "titleUr": "ایس ای سی پی کمپنی رجسٹریشن فیس", "engine": "engines/secp.js", "status": "implemented" },
+    { "id": "trademark", "portalTab": "tax-legal", "category": "registrations-docs", "slug": "/calculators/trademark-fee-calculator", "title": "IPO Trademark Registration Fee", "titleUr": "آئی پی او ٹریڈ مارک فیس", "engine": "engines/trademark.js", "status": "implemented" },
+    { "id": "pta", "portalTab": "tax-legal", "category": "customs-pta", "slug": "/calculators/pta-tax-calculator", "title": "PTA Mobile Phone Tax", "titleUr": "پی ٹی اے موبائل فون ٹیکس", "engine": "engines/pta-phone.js", "status": "implemented" },
+    { "id": "customs", "portalTab": "tax-legal", "category": "customs-pta", "slug": "/calculators/customs-duty-calculator", "title": "Import Customs Duty & Taxes", "titleUr": "پاکستان کسٹمز ڈیوٹی", "engine": "engines/phase3-customs-vehicle.js", "status": "implemented" },
+    { "id": "gratuity", "portalTab": "tax-legal", "category": "labor-hr", "slug": "/calculators/gratuity-final-settlement-calculator", "title": "Private Gratuity & Final Settlement", "titleUr": "گریجویٹی اور فائنل سیٹلمنٹ", "engine": "engines/group-c-labor-hr.js", "status": "implemented" },
+    { "id": "eobi", "portalTab": "tax-legal", "category": "labor-hr", "slug": "/calculators/eobi-overtime-calculator", "title": "EOBI (5%+1%) & Overtime", "titleUr": "ای او بی آئی اور اوور ٹائم", "engine": "engines/group-c-labor-hr.js", "status": "implemented" },
+    { "id": "pension", "portalTab": "tax-legal", "category": "labor-hr", "slug": "/calculators/govt-pension-commutation-calculator", "title": "Government Pension & Commutation", "titleUr": "سرکاری پنشن اور کمیوٹیشن", "engine": "engines/group-c-labor-hr.js", "status": "implemented" },
+    { "id": "wirasat", "portalTab": "tax-legal", "category": "legal-islamic", "slug": "/calculators/islamic-inheritance-wirasat-calculator", "title": "Islamic Inheritance (Wirasat)", "titleUr": "اسلامی قانونِ وراثت کیلکولیٹر", "engine": "engines/group-d-legal-edge.js", "status": "implemented" },
+    { "id": "courtfee", "portalTab": "tax-legal", "category": "legal-islamic", "slug": "/calculators/pakistan-court-fee-calculator", "title": "Civil Court Fee (Act 1870)", "titleUr": "سول کورٹ فیس کیلکولیٹر", "engine": "engines/group-d-legal-edge.js", "status": "implemented" },
+    { "id": "zakat", "portalTab": "tax-legal", "category": "legal-islamic", "slug": "/calculators/pakistan-zakat-calculator", "title": "Zakat Calculator (Nisab)", "titleUr": "زکوٰۃ کیلکولیٹر", "engine": "engines/group-d-legal-edge.js", "status": "implemented" },
+
+    { "id": "property", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/property-transfer-tax-calculator", "title": "Property Transfer Tax (236C & 236K)", "titleUr": "پراپرٹی ٹرانسفر ٹیکس (236C/236K)", "engine": "engines/property.js", "status": "implemented" },
+    { "id": "propertycgt", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/property-cgt-calculator", "title": "Property CGT (Sec 37(1A))", "titleUr": "پراپرٹی کیپیٹل گینز ٹیکس", "engine": "engines/property-cgt.js", "status": "implemented" },
+    { "id": "stampduty", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/punjab-stamp-duty-calculator", "title": "Punjab e-Stamp & Rent Agreement", "titleUr": "پنجاب ای اسٹامپ اور کرایہ نامہ", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
+    { "id": "annualproptax", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/annual-property-tax-calculator", "title": "Annual Excise Property Tax", "titleUr": "سالانہ ایکسائز پراپرٹی ٹیکس", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
+    { "id": "landunits", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/land-unit-converter", "title": "Land Unit Converter (Marla/Kanal/Murabba)", "titleUr": "زمین کی پیمائش کنورٹر", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
+    { "id": "plotarea", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/plot-area-calculator", "title": "Plot Area & Society Dimensions", "titleUr": "پلاٹ رقبہ اور سوسائٹی سائز", "engine": "engines/property-construction.js", "status": "implemented" },
+    { "id": "construction", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/house-construction-cost-calculator", "title": "House Construction & Grey Structure Cost", "titleUr": "گھر کی تعمیر اور گرے اسٹرکچر لاگت", "engine": "engines/property-construction.js", "status": "implemented" },
+    { "id": "brickwall", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/brick-calculator", "title": "Brick, Cement & Sand Wall Calculator", "titleUr": "دیوار کی اینٹیں اور سیمنٹ کیلکولیٹر", "engine": "engines/property-construction.js", "status": "implemented" },
+
+    { "id": "electax", "portalTab": "utility-bills", "category": "utility-bills", "slug": "/bills/electricity-bill-tax-certificate", "title": "Electricity Tax Cert (Sec 235)", "titleUr": "بجلی بل ٹیکس سرٹیفکیٹ (235)", "engine": "engines/utility-bills.js", "status": "implemented" },
+    { "id": "domelec", "portalTab": "utility-bills", "category": "utility-bills", "slug": "/bills/electricity-bill-calculator", "title": "Domestic Electricity Bill (12 DISCOs)", "titleUr": "گھریلو بجلی بل کیلکولیٹر", "engine": "engines/utility-bills.js", "status": "implemented" },
+    { "id": "commelec", "portalTab": "utility-bills", "category": "utility-bills", "slug": "/bills/commercial-electricity-bill-calculator", "title": "Commercial Electricity (A-2)", "titleUr": "کمرشل بجلی بل کیلکولیٹر", "engine": "engines/utility-bills.js", "status": "implemented" },
+    { "id": "gasbill", "portalTab": "utility-bills", "category": "utility-bills", "slug": "/bills/gas-bill-calculator", "title": "SNGPL & SSGC Gas Bill", "titleUr": "سوئی گیس بل کیلکولیٹر", "engine": "engines/utility-bills.js", "status": "implemented" },
+    { "id": "solar", "portalTab": "utility-bills", "category": "utility-bills", "slug": "/bills/solar-net-metering-calculator", "title": "Solar Net Metering / Billing", "titleUr": "سولر نیٹ میٹرنگ بمقابلہ نیٹ بلنگ", "engine": "engines/utility-bills.js", "status": "implemented" },
+
+    { "id": "vehicle", "portalTab": "daily-life", "category": "daily-vehicles", "slug": "/daily-life/vehicle-token-tax-calculator", "title": "Vehicle Token Tax & Sec 231B/234", "titleUr": "گاڑی کا ٹوکن اور رجسٹریشن ٹیکس", "engine": "engines/phase3-customs-vehicle.js", "status": "implemented" },
+    { "id": "caronroad", "portalTab": "daily-life", "category": "daily-vehicles", "slug": "/daily-life/car-on-road-price-calculator", "title": "Car On-Road Price & Bike Reg", "titleUr": "نئی گاڑی آن روڈ قیمت اور بائیک رجسٹریشن", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "tollchallan", "portalTab": "daily-life", "category": "daily-vehicles", "slug": "/daily-life/motorway-toll-tax-calculator", "title": "Motorway Toll & Traffic Challan", "titleUr": "موٹر وے ٹول ٹیکس اور ٹریفک چالان", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "fuelcost", "portalTab": "daily-life", "category": "daily-vehicles", "slug": "/daily-life/fuel-cost-calculator", "title": "Fuel Average & Petrol Cost", "titleUr": "پیٹرول ایوریج اور سفر کا خرچ", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "attestation", "portalTab": "daily-life", "category": "daily-docs", "slug": "/daily-life/nadra-mofa-attestation-fee-calculator", "title": "NADRA Succession, MOFA & HEC Fees", "titleUr": "نادرا سکسیشن، MOFA اور HEC فیس", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
+    { "id": "passportid", "portalTab": "daily-life", "category": "daily-docs", "slug": "/daily-life/passport-nadra-licence-fee-calculator", "title": "e-Passport, NADRA ID & Driving Licence", "titleUr": "ای پاسپورٹ، نادرا کارڈ اور لائسنس فیس", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "domicile", "portalTab": "daily-life", "category": "daily-docs", "slug": "/daily-life/domicile-fee-calculator", "title": "Pakistan Domicile Certificate Fee & Procedure", "titleUr": "پاکستان ڈومیسائل سرٹیفکیٹ فیس اور قانونی طریقہ کار", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "visafee", "portalTab": "daily-life", "category": "daily-docs", "slug": "/daily-life/visa-fee-calculator", "title": "Visa Fee Calculator (12 Countries)", "titleUr": "انٹرنیشنل ویزا فیس کیلکولیٹر", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "goldsilver", "portalTab": "daily-life", "category": "daily-money", "slug": "/daily-life/gold-silver-tola-calculator", "title": "Gold, Silver, Tola & Maund Converter", "titleUr": "سونا، چاندی، تولہ/ماشہ اور من کنورٹر", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "ibanwallet", "portalTab": "daily-life", "category": "daily-money", "slug": "/daily-life/pakistan-iban-generator", "title": "Pakistan IBAN & JazzCash/Easypaisa", "titleUr": "پاکستان آئی بین اور والٹ چارجز", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "inflation", "portalTab": "daily-life", "category": "daily-money", "slug": "/daily-life/pakistan-inflation-calculator", "title": "Pakistan CPI Inflation (1990–2026)", "titleUr": "پاکستان مہنگائی کیلکولیٹر (1990–2026)", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "calendar", "portalTab": "daily-life", "category": "daily-money", "slug": "/daily-life/islamic-desi-calendar-converter", "title": "Islamic Hijri & Desi Calendar", "titleUr": "اسلامی ہجری اور دیسی کیلنڈر", "engine": "engines/daily-life.js", "status": "implemented" },
+    { "id": "amountwords", "portalTab": "daily-life", "category": "daily-money", "slug": "/daily-life/amount-in-words-urdu-english", "title": "PKR Amount in English & Urdu Words", "titleUr": "رقم انگریزی اور اردو الفاظ میں", "engine": "engines/group-d-legal-edge.js", "status": "implemented" }
+  ]
+}
