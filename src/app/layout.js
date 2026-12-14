@@ -26,6 +26,11 @@ const notoUrdu = Noto_Nastaliq_Urdu({
   display: 'swap',
 });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata = {
   metadataBase: new URL('https://www.getlegalsolution.com'),
   title: {
@@ -99,7 +104,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 w-full overflow-x-clip">{children}</main>
         <Footer />
         <AccessibilityWidget />
         <FloatingAssistant />

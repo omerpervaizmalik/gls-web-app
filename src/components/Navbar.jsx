@@ -534,7 +534,7 @@ export default function Navbar() {
             href="https://portal.getlegalsolution.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex gls-opal-btn gls-opal-btn-primary !py-2 !px-3.5 !text-xs whitespace-nowrap"
+            className="hidden md:inline-flex gls-opal-btn gls-opal-btn-primary !py-2 !px-3.5 !text-xs whitespace-nowrap"
           >
             <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#f0ca75]" />
             <span>Client Portal</span>
@@ -544,7 +544,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
-            className="xl:!hidden gls-opal-btn !p-2 !rounded-xl"
+            className="xl:hidden gls-opal-btn !p-2 !rounded-xl shrink-0"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
