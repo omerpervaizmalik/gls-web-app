@@ -17,12 +17,10 @@ import {
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 const SAMPLE_QUESTIONS = [
-  'What is the procedure for pre-arrest bail under Section 498 Cr.P.C. in Pakistan?',
-  'How do I register a Private Limited Company with SECP and what documents are needed?',
-  'What are the FBR Property Transfer Taxes (Sec 236C & 236K) for Filers vs Non-Filers?',
-  'How to restore Active Taxpayer List (ATL) status on FBR IRIS?',
-  'What is the legal procedure for Khula and child custody under Pakistani Family Law?',
-  'How to register a Trademark with IPO Pakistan to protect my brand?',
+  'Pre-arrest bail procedure (Sec 498 Cr.P.C.)?',
+  'SECP Pvt Ltd company registration steps?',
+  'Property Transfer Tax (236C & 236K) rates?',
+  'Khula & family law procedure in Pakistan?',
 ];
 
 function formatAiHtml(text) {
@@ -48,7 +46,7 @@ export default function HomeAiAssistantSection() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Assalam-o-Alaikum! I am the **GLS Legal AI Assistant**, trained on **860 Laws of Pakistan** and **thousands of superior court judgements**. Share your name and contact number below, then ask any legal, corporate, taxation, property, or litigation matter — I will answer immediately.',
+      text: 'Assalam-o-Alaikum! Enter your name & number below and ask any legal matter — I will answer immediately.',
     },
   ]);
 
@@ -172,79 +170,58 @@ export default function HomeAiAssistantSection() {
       className="relative max-w-7xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-10 z-20 pb-8"
     >
       <div className="rounded-3xl bg-white/90 backdrop-blur-2xl border border-white shadow-[0_24px_60px_rgba(15,41,66,0.14)] overflow-hidden">
-        {/* Top Prestige Banner */}
-        <div className="bg-gradient-to-r from-[#0a1e33] via-[#0f2942] to-[#0f5b44] text-white px-6 sm:px-10 py-7 border-b-2 border-[#c6922d]/70">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/12 border border-[#f0ca75]/40 text-[11px] font-bold uppercase tracking-widest text-[#f0ca75]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Pakistan&apos;s First AI Legal Assistant</span>
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-bold leading-snug">
-                GLS Legal AI Assistant — The First AI Legal Assistant Trained on{' '}
-                <span className="text-[#f0ca75]">860 Laws of Pakistan</span> &amp; Thousands of Judgements
+        {/* Compact Prestige Header */}
+        <div className="bg-gradient-to-r from-[#0a1e33] via-[#0f2942] to-[#0f5b44] text-white px-6 sm:px-8 py-4 sm:py-5 border-b-2 border-[#c6922d]/70">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl sm:text-2xl font-bold leading-tight">
+                GLS Legal AI Assistant
               </h2>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Ask any legal matter right here — corporate law, FBR taxation, property disputes, criminal bail, family law, or civil litigation — and receive an instant AI-backed legal answer.
+              <p className="text-xs sm:text-sm text-[#f0ca75] font-medium mt-0.5">
+                First AI Legal Assistant Trained on 860 Laws of Pakistan &amp; Thousands of Judgements
               </p>
             </div>
-
-            <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
-                <Scale className="w-4 h-4 text-[#f0ca75]" />
-                <span>860+ Statutes of Pakistan</span>
-              </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
-                <BookOpen className="w-4 h-4 text-[#8ee6c6]" />
-                <span>Thousands of Court Judgements</span>
-              </div>
-            </div>
+            <span className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-white/12 border border-white/20 text-[11px] font-semibold text-[#8ee6c6] shrink-0">
+              <Sparkles className="w-3.5 h-3.5" /> Ask Any Legal Matter
+            </span>
           </div>
         </div>
 
         {/* Main 2-Column Interactive Workspace */}
         <div className="grid lg:grid-cols-12">
-          {/* Left Side: Quick Legal Prompts & Assurance */}
-          <div className="lg:col-span-4 bg-[#f4f8fc] p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-[#0f2942]/10 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0f8a5f]">
-                Ask Any Legal Matter — I Will Answer
+          {/* Left Side: Short Quick Prompts */}
+          <div className="lg:col-span-4 bg-[#f4f8fc] p-5 border-b lg:border-b-0 lg:border-r border-[#0f2942]/10 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#0f8a5f]">
+                Quick Legal Questions
               </div>
-              <p className="text-xs text-[#4f6277] leading-relaxed">
-                Click any common legal question below or type your own specific matter in the chat box:
-              </p>
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2">
                 {SAMPLE_QUESTIONS.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => handleSampleClick(q)}
-                    className="w-full text-left p-3 rounded-xl bg-white border border-[#0f2942]/10 hover:border-[#0f8a5f] hover:shadow-sm transition-all text-xs font-medium text-[#142233] flex items-start justify-between gap-2 group cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl bg-white border border-[#0f2942]/10 hover:border-[#0f8a5f] hover:shadow-sm transition-all text-xs font-medium text-[#142233] flex items-center justify-between gap-2 group cursor-pointer"
                   >
                     <span className="leading-snug">{q}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#c6922d] shrink-0 mt-0.5 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#c6922d] shrink-0 group-hover:translate-x-0.5 transition-transform" />
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#0f2942] text-white p-4 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#f0ca75]">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Direct Advocate Follow-Up</span>
-              </div>
-              <p className="text-[11px] text-white/80 leading-relaxed">
-                Your contact information is securely stored with Get Legal Solution so our senior advocates can follow up for formal representation or court filings.
-              </p>
-              <a
-                href="https://wa.me/923014991700?text=Assalam%20o%20Alaikum%20Get%20Legal%20Solution%2C%20I%20would%20like%20to%20speak%20with%20an%20advocate."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8ee6c6] hover:underline pt-0.5"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5" /> Speak to an Advocate (+92 301 4991700)
-              </a>
-            </div>
+            <a
+              href="https://wa.me/923014991700?text=Assalam%20o%20Alaikum%20Get%20Legal%20Solution%2C%20I%20would%20like%20to%20speak%20with%20an%20advocate."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[#0f2942] hover:bg-[#173d61] text-white px-4 py-3 flex items-center justify-between gap-2 text-xs font-bold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <WhatsAppIcon className="w-4 h-4 text-[#8ee6c6]" />
+                <span>Speak to a GLS Advocate</span>
+              </span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#f0ca75]" />
+            </a>
           </div>
 
           {/* Right Side: Live AI Chat Box + Contact Capture */}
@@ -252,7 +229,7 @@ export default function HomeAiAssistantSection() {
             {/* Chat History */}
             <div
               ref={chatScrollRef}
-              className="p-5 sm:p-6 h-[320px] sm:h-[360px] overflow-y-auto space-y-3.5 bg-gradient-to-b from-[#fafcff] to-white"
+              className="p-4 sm:p-5 h-[220px] sm:h-[245px] overflow-y-auto space-y-3 bg-gradient-to-b from-[#fafcff] to-white"
             >
               {messages.map((m, idx) => (
                 <div
