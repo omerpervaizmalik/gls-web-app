@@ -147,30 +147,30 @@ export default function Navbar() {
       className="sticky top-0 z-50 border-b border-white/80 bg-white/85 backdrop-blur-xl shadow-[0_6px_28px_rgba(15,41,66,0.08)]"
       onMouseLeave={close}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-3">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+        <Link href="/" className="flex items-center gap-2 shrink-0 group">
           <img
             src="/logo.png"
             alt="Get Legal Solution"
-            className="h-10 w-auto object-contain drop-shadow-sm transition-transform group-hover:scale-105"
+            className="h-9 sm:h-10 w-auto object-contain drop-shadow-sm transition-transform group-hover:scale-105"
           />
           <div className="leading-tight">
-            <span className="font-display font-bold text-[#0f2942] text-sm sm:text-base tracking-wide block">
+            <span className="font-display font-bold text-[#0f2942] text-sm sm:text-[15px] tracking-wide block whitespace-nowrap">
               GET LEGAL <span className="text-[#c6922d]">SOLUTION</span>
             </span>
-            <span className="text-[10px] text-[#4f6277] font-medium hidden xl:block">
+            <span className="text-[10px] text-[#4f6277] font-medium hidden 2xl:block whitespace-nowrap">
               Advocates, Corporate &amp; Tax Consultants
             </span>
           </div>
         </Link>
 
-        {/* Desktop Mega Menu Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 whitespace-nowrap">
+        {/* Desktop Mega Menu Navigation — Flexibly Centered */}
+        <nav className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1 whitespace-nowrap min-w-0">
           <Link
             href="/"
             onMouseEnter={close}
-            className={`px-3 py-2 rounded-full text-[13px] font-semibold transition-all ${
+            className={`px-2.5 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold transition-all ${
               pathname === '/'
                 ? 'bg-[#0f2942] text-white'
                 : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -183,7 +183,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setOpenMenu('about')}>
             <Link
               href="/about-us"
-              className={`px-3 py-2 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
+              className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
                 openMenu === 'about' || isActive('/about-us') || isActive('/attorneys') || isActive('/our-partners') || isActive('/relevant-laws') || isActive('/testimonials')
                   ? 'bg-[#0f2942] text-white'
                   : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -236,7 +236,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setOpenMenu('practice')}>
             <Link
               href="/services"
-              className={`px-3 py-2 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
+              className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
                 openMenu === 'practice' || isActive('/services')
                   ? 'bg-[#0f2942] text-white'
                   : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -308,7 +308,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setOpenMenu('other')}>
             <Link
               href="/other-services"
-              className={`px-3 py-2 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
+              className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
                 openMenu === 'other' || isActive('/other-services')
                   ? 'bg-[#0f2942] text-white'
                   : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -382,7 +382,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setOpenMenu('requirements')}>
             <Link
               href="/documentary-requirements"
-              className={`px-3 py-2 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
+              className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
                 openMenu === 'requirements' || isActive('/documentary-requirements')
                   ? 'bg-[#0f2942] text-white'
                   : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -430,7 +430,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setOpenMenu('calculators')}>
             <Link
               href="/calculators"
-              className={`px-3 py-2 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
+              className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1 transition-all ${
                 openMenu === 'calculators' || isActive('/calculators') || isActive('/property') || isActive('/bills') || isActive('/daily-life')
                   ? 'bg-[#0f2942] text-white'
                   : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -486,7 +486,7 @@ export default function Navbar() {
           <Link
             href="/blogs"
             onMouseEnter={close}
-            className={`px-3 py-2 rounded-full text-[13px] font-semibold transition-all ${
+            className={`px-2 2xl:px-3 py-1.5 rounded-full text-[13px] font-semibold transition-all ${
               isActive('/blogs')
                 ? 'bg-[#0f2942] text-white'
                 : 'text-[#142233] hover:bg-[#0f2942]/6 hover:text-[#0f2942]'
@@ -520,11 +520,11 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Right Phone + Client Portal & Mobile Menu Button */}
+        {/* Right Phone + Client Portal & Mobile/Tablet Menu Button */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="tel:+923014991700"
-            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2942] hover:text-[#0f8a5f] px-2.5 py-2 whitespace-nowrap"
+            className="hidden 2xl:inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2942] hover:text-[#0f8a5f] px-2 py-1.5 whitespace-nowrap"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#c6922d]" />
             <span>0301-4991700</span>
@@ -544,16 +544,16 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
-            className="lg:!hidden gls-opal-btn !p-2 !rounded-xl"
+            className="xl:!hidden gls-opal-btn !p-2 !rounded-xl"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#0f2942]/10 bg-white/95 backdrop-blur-xl px-4 py-4 space-y-3 shadow-xl max-h-[80vh] overflow-y-auto">
+        <div className="xl:hidden border-t border-[#0f2942]/10 bg-white/95 backdrop-blur-xl px-4 py-4 space-y-3 shadow-xl max-h-[80vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2">
             <Link href="/" onClick={() => setMobileOpen(false)} className="gls-opal-btn !justify-start !rounded-xl !py-2.5 !px-3.5 !text-sm">
               Home
