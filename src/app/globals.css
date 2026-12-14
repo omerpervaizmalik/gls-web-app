@@ -692,3 +692,33 @@ body {
 .gls-prose p { margin-bottom: 0.9rem; color: #263649; line-height: 1.75; }
 .gls-prose ul, .gls-prose ol { margin-bottom: 1rem; padding-left: 1.4rem; list-style-type: disc; }
 .gls-prose li { margin-bottom: 0.4rem; color: #263649; }
+
+/* ==================== ACCESSIBILITY (A11Y) MODES ==================== */
+html.a11y-text-large { font-size: 112%; }
+html.a11y-text-xlarge { font-size: 124%; }
+
+body.a11y-high-contrast {
+  filter: contrast(1.25) saturate(1.1);
+}
+
+body.a11y-highlight-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  outline: 1.5px solid #c6922d;
+  border-radius: 4px;
+}
+
+body.a11y-readable-font,
+body.a11y-readable-font * {
+  font-family: Arial, Helvetica, Verdana, sans-serif !important;
+  letter-spacing: 0.02em;
+}
+
+body.a11y-reduced-motion *,
+body.a11y-reduced-motion *::before,
+body.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

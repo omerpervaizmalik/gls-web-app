@@ -1,176 +1,359 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { MessageSquare, X, Send, Calculator, PhoneCall } from 'lucide-react';
+import { MessageSquare, X, Send, Home, HelpCircle, Sparkles, ArrowUpRight, PhoneCall } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
-const QUICK_TOPICS = [
-  {
-    label: 'FBR Tax Filing / NTN',
-    reply:
-      'We handle individual & corporate NTN registration, annual Income Tax returns on FBR IRIS, Active Taxpayer List (ATL) restoration, and Sales Tax/PRA compliance. You can also estimate your tax instantly using our Salary & Business Tax Calculators.',
-    link: { href: '/calculators/salary-tax-calculator', text: 'Open Salary Tax Calculator' },
-  },
-  {
-    label: 'SECP Company Registration',
-    reply:
-      'Get Legal Solution registers Private Limited Companies, Single Member Companies (SMC), LLPs, and Partnership Firms (AOP) end-to-end with SECP, including Memorandum & Articles of Association.',
-    link: { href: '/calculators/secp-fee-calculator', text: 'Estimate SECP Registration Fee' },
-  },
-  {
-    label: 'Property Tax (236C/236K)',
-    reply:
-      'Check exact Filer/Non-Filer Section 236C & 236K withholding tax, Capital Gains Tax (Sec 37), and Punjab e-Stamp duty before executing any sale deed.',
-    link: { href: '/property/property-transfer-tax-calculator', text: 'Open Property Transfer Calculator' },
-  },
-  {
-    label: 'Book Legal Consultation',
-    reply:
-      'Speak directly with Omer Pervaiz Malik (CEO) & our legal team in Lahore. Click below to message us directly on WhatsApp (+92 301 4991700) for immediate assistance.',
-    link: { href: '/contact', text: 'Go to Contact & Offices' },
-  },
+const QUICK_PATHS = [
+  'I have a question',
+  "I'd like a quote",
+  'Tell me about your services',
+  'I need to talk to a human expert',
 ];
+
+function formatMessageHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\\n/g, '<br />')
+    .replace(/\n/g, '<br />')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+}
 
 export default function FloatingAssistant() {
   const [open, setOpen] = useState(false);
+  const [view, setView] = useState('home'); // 'home' | 'lead' | 'chat' | 'help'
+  const [userDetails, setUserDetails] = useState(null);
+  const [leadName, setLeadName] = useState('');
+  const [leadPhone, setLeadPhone] = useState('');
+  const [leadError, setLeadError] = useState('');
+  const [pendingQuery, setPendingQuery] = useState(null);
+
   const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Assalam-o-Alaikum! Welcome to Get Legal Solution (GLS). How can our corporate, tax, or litigation team assist you today?',
+      text: 'Hello! I am the Get Legal Solution AI Legal Assistant. How can I help you today?',
     },
   ]);
 
-  const handleTopic = (topic) => {
-    setMessages((prev) => [
-      ...prev,
-      { role: 'user', text: topic.label },
-      { role: 'bot', text: topic.reply, link: topic.link },
-    ]);
-  };
+  const sessionIdRef = useRef('chat-' + Math.random().toString(36).slice(2, 11));
+  const messagesEndRef = useRef(null);
 
-  const handleSend = (e) => {
-    e.preventDefault();
-    const trimmed = input.trim();
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping, view]);
+
+  const sendToAI = async (text, activeUser) => {
+    const trimmed = text.trim();
     if (!trimmed) return;
 
-    const lower = trimmed.toLowerCase();
-    let reply =
-      'Thank you for reaching out to Get Legal Solution. For a tailored legal or tax opinion on your specific matter, please connect with our Lahore team directly on WhatsApp (+92 301 4991700).';
-    let link = { href: '/contact', text: 'Contact Our Legal Team' };
-
-    if (lower.includes('salary') || lower.includes('tax') || lower.includes('fbr') || lower.includes('ntn')) {
-      reply =
-        'Our Taxation desk handles FBR NTN registration, IRIS return filing, and tax appeals. You can also try our FY 2026–27 FBR Tax Calculators right now!';
-      link = { href: '/calculators', text: 'Open Tax & Legal Calculators' };
-    } else if (lower.includes('company') || lower.includes('secp') || lower.includes('pvt') || lower.includes('aop')) {
-      reply =
-        'We handle complete SECP company incorporation (Pvt Ltd, SMC, LLP) and AOP partnership registrations. Check our SECP Fee Calculator or Documentary Requirements checklist.';
-      link = { href: '/calculators/secp-fee-calculator', text: 'Open SECP Fee Calculator' };
-    } else if (lower.includes('property') || lower.includes('plot') || lower.includes('stamp') || lower.includes('236')) {
-      reply =
-        'We provide property due diligence, transfer tax calculations (236C/236K), CGT advisory, and Punjab e-Stamp drafting.';
-      link = { href: '/calculators?portal=property-portal', text: 'Open Property Portal (8 Tools)' };
-    } else if (lower.includes('trademark') || lower.includes('ipo') || lower.includes('copyright')) {
-      reply =
-        'Our IP desk manages IPO Pakistan trademark searches, TM-1 applications, copyrights, and patent filings.';
-      link = { href: '/calculators/trademark-fee-calculator', text: 'Estimate IPO Trademark Fee' };
-    }
-
-    setMessages((prev) => [...prev, { role: 'user', text: trimmed }, { role: 'bot', text: reply, link }]);
+    setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
     setInput('');
+    setIsTyping(true);
+
+    try {
+      const response = await fetch('https://gls-rag-module.vercel.app/api/webchat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: trimmed,
+          sessionId: sessionIdRef.current,
+          user: activeUser || userDetails,
+        }),
+      });
+
+      const data = await response.json();
+      setIsTyping(false);
+
+      if (response.ok && data?.response) {
+        setMessages((prev) => [...prev, { role: 'bot', text: data.response }]);
+      } else {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'bot',
+            text: 'Sorry, I am having trouble connecting to my legal database right now. Please try again shortly or reach us on WhatsApp at +92 301 4991700.',
+          },
+        ]);
+      }
+    } catch {
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'bot',
+          text: 'An error occurred while connecting to the AI Legal Assistant. Please check your internet connection or message us directly on WhatsApp (+92 301 4991700).',
+        },
+      ]);
+    }
+  };
+
+  const handleStartChat = (query = null) => {
+    if (userDetails) {
+      setView('chat');
+      if (query) sendToAI(query, userDetails);
+    } else {
+      setPendingQuery(query);
+      setView('lead');
+    }
+  };
+
+  const handleLeadSubmit = (e) => {
+    e.preventDefault();
+    const name = leadName.trim();
+    const phone = leadPhone.trim();
+    if (!name || !phone) {
+      setLeadError('Please enter both your full name and WhatsApp number.');
+      return;
+    }
+    setLeadError('');
+    const details = { name, phone };
+    setUserDetails(details);
+    setView('chat');
+
+    if (pendingQuery) {
+      const q = pendingQuery;
+      setPendingQuery(null);
+      sendToAI(q, details);
+    }
+  };
+
+  const handleFormSend = (e) => {
+    e.preventDefault();
+    if (!input.trim() || isTyping) return;
+    sendToAI(input, userDetails);
   };
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-[340px] sm:w-[370px] gls-glass-card overflow-hidden shadow-2xl border border-white/95">
-          <div className="bg-gradient-to-r from-[#0f2942] to-[#0f6b4e] text-white px-4 py-3 flex items-center justify-between">
+        <div className="w-[345px] sm:w-[380px] rounded-3xl overflow-hidden bg-white/97 backdrop-blur-2xl shadow-2xl border border-[#0f2942]/15 flex flex-col max-h-[580px]">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-[#0f2942] to-[#0f6b4e] text-white px-4 py-3.5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="GLS" className="w-8 h-8 rounded-full bg-white p-0.5 object-contain" />
+              <img src="/logo.png" alt="GLS" className="w-9 h-9 rounded-full bg-white p-0.5 object-contain" />
               <div>
-                <div className="font-bold text-sm">GLS Legal Assistant</div>
-                <div className="text-[11px] text-[#f0ca75]">Corporate, Tax &amp; Calculators Helpdesk</div>
+                <div className="font-bold text-sm leading-tight">GLS AI Legal Assistant</div>
+                <div className="text-[11px] text-[#8ee6c6] flex items-center gap-1.5 mt-0.5">
+                  <span className="w-2 h-2 rounded-full bg-[#4ade80] inline-block" />
+                  Online now · Powered by GLS RAG
+                </div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
-              aria-label="Close Assistant"
+              className="p-1.5 rounded-lg hover:bg-white/15 cursor-pointer"
+              aria-label="Close AI Legal Assistant"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="p-3.5 max-h-72 overflow-y-auto space-y-2.5 bg-white/60">
-            {messages.map((m, idx) => (
-              <div key={idx} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
-                <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
-                    m.role === 'user'
-                      ? 'bg-[#0f2942] text-white rounded-br-sm'
-                      : 'bg-white border border-[#0f2942]/10 text-[#142233] rounded-bl-sm shadow-sm'
-                  }`}
+          {/* Body Views */}
+          <div className="flex-1 overflow-y-auto bg-[#f7fafd]">
+            {view === 'home' && (
+              <div className="p-5 space-y-4">
+                <div>
+                  <h3 className="font-display font-bold text-lg text-[#0f2942]">
+                    Welcome to GLS AI Legal Assistant
+                  </h3>
+                  <p className="text-xs text-[#4f6277] mt-1 leading-relaxed">
+                    Ask any question about Pakistani corporate law, FBR taxation, SECP registrations, or legal procedures and get instant answers.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleStartChat(null)}
+                  className="w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-[#0f2942] to-[#154569] text-white shadow-md hover:shadow-lg transition-all flex items-center justify-between gap-3 cursor-pointer"
                 >
-                  <p>{m.text}</p>
-                  {m.link && (
-                    <Link
-                      href={m.link.href}
-                      onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1 mt-2 text-[#0f8a5f] font-bold hover:underline"
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-[#f0ca75]">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm">What&apos;s on your mind?</div>
+                      <div className="text-[11px] text-white/75">Talk to AI Legal Assistant</div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#f0ca75]" />
+                </button>
+
+                <div className="space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#4f6277]">
+                    Quick Paths
+                  </div>
+                  {QUICK_PATHS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => handleStartChat(q)}
+                      className="w-full text-left px-3.5 py-2.5 rounded-xl bg-white border border-[#0f2942]/10 hover:border-[#0f8a5f] hover:bg-[#eef8f4] text-xs font-semibold text-[#0f2942] flex items-center justify-between transition-colors cursor-pointer"
                     >
-                      <Calculator className="w-3.5 h-3.5" /> {m.link.text} →
-                    </Link>
-                  )}
+                      <span>{q}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0f8a5f]" />
+                    </button>
+                  ))}
                 </div>
               </div>
-            ))}
+            )}
+
+            {view === 'lead' && (
+              <form onSubmit={handleLeadSubmit} className="p-5 space-y-4">
+                <div>
+                  <h3 className="font-display font-bold text-lg text-[#0f2942]">Before we start...</h3>
+                  <p className="text-xs text-[#4f6277] mt-1">
+                    Please provide your details so our legal experts can follow up if needed.
+                  </p>
+                </div>
+
+                {leadError && (
+                  <div className="text-xs text-[#c0392b] bg-[#fdecea] px-3 py-2 rounded-lg">{leadError}</div>
+                )}
+
+                <div className="gls-field !mb-0">
+                  <label className="!text-xs">Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={leadName}
+                    onChange={(e) => setLeadName(e.target.value)}
+                    placeholder="Your full name"
+                  />
+                </div>
+                <div className="gls-field !mb-0">
+                  <label className="!text-xs">WhatsApp Number</label>
+                  <input
+                    type="tel"
+                    required
+                    value={leadPhone}
+                    onChange={(e) => setLeadPhone(e.target.value)}
+                    placeholder="+92 300 1234567"
+                  />
+                </div>
+
+                <button type="submit" className="gls-opal-btn gls-opal-btn-primary w-full !py-2.5 !text-xs">
+                  Start AI Legal Chat →
+                </button>
+              </form>
+            )}
+
+            {view === 'chat' && (
+              <div className="flex flex-col h-[340px]">
+                <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+                  {messages.map((m, idx) => (
+                    <div key={idx} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
+                      <div
+                        className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                          m.role === 'user'
+                            ? 'bg-[#0f2942] text-white rounded-br-sm'
+                            : 'bg-white border border-[#0f2942]/10 text-[#142233] rounded-bl-sm shadow-sm'
+                        }`}
+                        dangerouslySetInnerHTML={{ __html: formatMessageHtml(m.text) }}
+                      />
+                    </div>
+                  ))}
+                  {isTyping && (
+                    <div className="flex items-start">
+                      <div className="bg-white border border-[#0f2942]/10 rounded-2xl rounded-bl-sm px-3.5 py-2.5 shadow-sm flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0f8a5f] animate-bounce" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0f8a5f] animate-bounce [animation-delay:120ms]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0f8a5f] animate-bounce [animation-delay:240ms]" />
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                <form onSubmit={handleFormSend} className="p-2.5 border-t border-[#0f2942]/10 bg-white flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Type your legal or tax question..."
+                    className="flex-1 text-xs px-3 py-2 rounded-full border border-[#0f2942]/15 focus:outline-none focus:border-[#0f8a5f]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isTyping}
+                    className="w-8 h-8 rounded-full bg-[#0f2942] text-white flex items-center justify-center hover:bg-[#0f8a5f] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+                    aria-label="Send message"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {view === 'help' && (
+              <div className="p-5 space-y-3 text-xs text-[#263649]">
+                <h3 className="font-display font-bold text-base text-[#0f2942]">Direct Legal Support</h3>
+                <p className="text-[#4f6277] leading-relaxed">
+                  Need urgent assistance from our advocates or tax consultants in Lahore? Reach us directly:
+                </p>
+                <a
+                  href="https://wa.me/923014991700"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gls-opal-btn w-full !bg-[#0f8a5f] !text-white !border-[#0f8a5f] !py-2.5 !text-xs"
+                >
+                  <WhatsAppIcon className="w-4 h-4" /> WhatsApp +92 301 4991700
+                </a>
+                <a
+                  href="tel:+923014991700"
+                  className="gls-opal-btn w-full !py-2.5 !text-xs"
+                >
+                  <PhoneCall className="w-3.5 h-3.5" /> Call 0301-4991700
+                </a>
+                <Link
+                  href="/contact"
+                  onClick={() => setOpen(false)}
+                  className="block text-center font-bold text-[#0f2942] hover:text-[#0f8a5f] pt-1"
+                >
+                  View All 5 Lahore Offices →
+                </Link>
+              </div>
+            )}
           </div>
 
-          {/* Quick Topics */}
-          <div className="px-3 py-2 border-t border-[#0f2942]/10 bg-white/75 flex flex-wrap gap-1.5">
-            {QUICK_TOPICS.map((t) => (
-              <button
-                key={t.label}
-                type="button"
-                onClick={() => handleTopic(t)}
-                className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#eef4fa] hover:bg-[#0f2942] hover:text-white text-[#0f2942] transition-colors cursor-pointer"
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Input */}
-          <form onSubmit={handleSend} className="p-2.5 border-t border-[#0f2942]/10 bg-white flex items-center gap-2">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about tax, SECP, property..."
-              className="flex-1 text-xs px-3 py-2 rounded-full border border-[#0f2942]/15 focus:outline-none focus:border-[#0f8a5f]"
-            />
+          {/* Bottom Nav Tabs */}
+          <div className="grid grid-cols-3 border-t border-[#0f2942]/10 bg-white text-[11px] font-semibold shrink-0">
             <button
-              type="submit"
-              className="w-8 h-8 rounded-full bg-[#0f2942] text-white flex items-center justify-center hover:bg-[#0f8a5f] transition-colors cursor-pointer shrink-0"
-              aria-label="Send message"
+              type="button"
+              onClick={() => setView('home')}
+              className={`py-2.5 flex flex-col items-center gap-0.5 cursor-pointer ${
+                view === 'home' ? 'text-[#0f8a5f]' : 'text-[#4f6277] hover:text-[#0f2942]'
+              }`}
             >
-              <Send className="w-3.5 h-3.5" />
+              <Home className="w-4 h-4" />
+              Home
             </button>
-          </form>
-
-          <div className="px-3 py-2 bg-[#f3f8f6] border-t border-[#0f2942]/10 flex items-center justify-between text-[11px]">
-            <span className="text-[#4f6277]">Need a live advocate?</span>
-            <a
-              href="https://wa.me/923014991700"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-[#0f8a5f] hover:underline"
+            <button
+              type="button"
+              onClick={() => setView(userDetails ? 'chat' : 'lead')}
+              className={`py-2.5 flex flex-col items-center gap-0.5 cursor-pointer ${
+                view === 'chat' || view === 'lead' ? 'text-[#0f8a5f]' : 'text-[#4f6277] hover:text-[#0f2942]'
+              }`}
             >
-              <PhoneCall className="w-3 h-3" /> WhatsApp +92 301 4991700
-            </a>
+              <MessageSquare className="w-4 h-4" />
+              Messages
+            </button>
+            <button
+              type="button"
+              onClick={() => setView('help')}
+              className={`py-2.5 flex flex-col items-center gap-0.5 cursor-pointer ${
+                view === 'help' ? 'text-[#0f8a5f]' : 'text-[#4f6277] hover:text-[#0f2942]'
+              }`}
+            >
+              <HelpCircle className="w-4 h-4" />
+              Help
+            </button>
           </div>
         </div>
       )}
@@ -189,7 +372,7 @@ export default function FloatingAssistant() {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          aria-label="Open GLS Legal Assistant"
+          aria-label="Open GLS AI Legal Assistant"
           className="gls-opal-btn gls-opal-btn-primary !px-4 !py-3 shadow-xl"
         >
           <MessageSquare className="w-4 h-4" />

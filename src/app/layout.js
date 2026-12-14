@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingAssistant from '@/components/FloatingAssistant';
+import AccessibilityWidget from '@/components/AccessibilityWidget';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -100,6 +101,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AccessibilityWidget />
         <FloatingAssistant />
       </body>
     </html>
