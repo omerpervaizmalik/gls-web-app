@@ -19,6 +19,7 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import HomeAiAssistantSection from '@/components/HomeAiAssistantSection';
 
 const EXPERTISE_AREAS = [
   {
@@ -283,6 +284,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 1.5. FLAGSHIP GLS LEGAL AI ASSISTANT — FIRST SECTION AFTER WELCOME HERO */}
+      <HomeAiAssistantSection />
 
       {/* 2. WHO WE ARE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
