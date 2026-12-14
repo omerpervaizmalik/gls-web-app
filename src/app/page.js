@@ -167,10 +167,24 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. HERO SECTION — LAW FIRM AUTHORITY FIRST */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0a1e33] via-[#0f2942] to-[#0c3f36] text-white">
+      <section className="relative overflow-hidden bg-[#0a1e33] text-white">
+        {/* Transparent Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/hero-bg.png"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+        {/* Subtle Translucent Navy/Emerald Scrim to Keep Welcome Content Crisp */}
         <div
-          className="absolute inset-0 opacity-15 bg-cover bg-center pointer-events-none"
-          style={{ backgroundImage: "url('/hero-bg.png')" }}
+          className="absolute inset-0 bg-gradient-to-br from-[#08192b]/80 via-[#0f2942]/68 to-[#0c3f36]/65 pointer-events-none"
+          aria-hidden="true"
         />
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#c6922d]/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#0f8a5f]/20 blur-3xl pointer-events-none" />
