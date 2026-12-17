@@ -1,143 +1,167 @@
 import { NextResponse } from 'next/server';
+import dcData from '@/data/punjab-dc-rates.json';
 
 export const runtime = 'nodejs';
-export const preferredRegion = ['dxb1', 'bom1', 'sin1'];
-export const dynamic = 'force-dynamic';
 
-const BASE = 'https://es.punjab-zameen.gov.pk/eStampCitizenPortal/api/Proxy/Locations';
+// Tuple layout: [0:district, 1:tehsil, 2:town, 3:circle, 4:area, 5:classification, 6:location, 7:dcRate, 8:sqFtRate]
+const ROWS = Array.isArray(dcData?.rows) ? dcData.rows : [];
 
-async function fetchPunjabApi(pathWithQuery, jsonBody = null) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
-  try {
-    const bodyStr = jsonBody !== null ? JSON.stringify(jsonBody) : '';
-    const opts = {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json, text/plain, */*',
-        'Content-Type': 'application/json; charset=utf-8',
-        'Content-Length': String(Buffer.byteLength(bodyStr)),
-        'X-Requested-With': 'XMLHttpRequest',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-        Referer: 'https://es.punjab-zameen.gov.pk/eStampCitizenPortal/ChallanFormView/RateOfChallanView?name=PropertyDCValuation&vCount=62',
-        Origin: 'https://es.punjab-zameen.gov.pk',
-      },
-      body: bodyStr,
-      signal: controller.signal,
-      cache: 'no-store',
-    };
-    const res = await fetch(`${BASE}${pathWithQuery}`, opts);
-    if (!res.ok) {
-      return { ok: false, status: res.status, error: `Upstream returned HTTP ${res.status}` };
-    }
-    const data = await res.json();
-    return { ok: true, data };
-  } catch (err) {
-    const causeCode = err?.cause?.code || err?.code || '';
-    const causeMsg = err?.cause?.message || '';
-    return {
-      ok: false,
-      status: 502,
-      error:
-        err?.name === 'AbortError'
-          ? 'Punjab e-Stamping portal timed out'
-          : [err?.message || 'Upstream request failed', causeCode, causeMsg].filter(Boolean).join(' | '),
-    };
-  } finally {
-    clearTimeout(timeout);
-  }
+function uniqueSorted(values) {
+  return Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
 }
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const action = searchParams.get('action') || '';
+  const district = searchParams.get('district') || '';
+  const tehsil = searchParams.get('tehsil') || '';
+  const town = searchParams.get('town') || '';
+  const circle = searchParams.get('circle') || '';
+  const area = searchParams.get('area') || '';
+  const classification = searchParams.get('classification') || '';
 
-  let target = null;
+  if (action === 'meta') {
+    return NextResponse.json({
+      updatedAt: dcData?.updatedAt || '',
+      source: dcData?.source || '',
+      totalRecords: ROWS.length,
+      districts: uniqueSorted(ROWS.map((r) => r[0])),
+    });
+  }
+
+  if (action === 'search') {
+    const q = (searchParams.get('q') || '').trim().toLowerCase();
+    if (!q || q.length < 2) {
+      return NextResponse.json({ items: [] });
+    }
+    const matches = [];
+    for (let i = 0; i < ROWS.length; i += 1) {
+      const r = ROWS[i];
+      if (district && r[0] !== district) continue;
+      if (classification && r[5] !== classification) continue;
+      const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} ${r[5]} ${r[6]}`.toLowerCase();
+      if (hay.includes(q)) {
+        matches.push({
+          district: r[0],
+          tehsil: r[1],
+          town: r[2],
+          circle: r[3],
+          area: r[4],
+          classification: r[5],
+          location: r[6],
+          dcRate: r[7],
+          sqFtRate: r[8],
+        });
+        if (matches.length >= 40) break;
+      }
+    }
+    return NextResponse.json({ items: matches });
+  }
+
   if (action === 'districts') {
-    target = '/AllDistricts';
-  } else if (action === 'tehsils') {
-    const id = encodeURIComponent(searchParams.get('districtId') || '');
-    target = `/TehsilsByDistrictId?Id=${id}`;
-  } else if (action === 'towns') {
-    const id = encodeURIComponent(searchParams.get('tehsilId') || '');
-    target = `/TownByTehsilId?Id=${id}`;
-  } else if (action === 'circles') {
-    const id = encodeURIComponent(searchParams.get('tehsilId') || '');
-    const town = encodeURIComponent(searchParams.get('town') || '');
-    target = `/RevenueCircleByTehsilId?id=${id}&town=${town}`;
-  } else if (action === 'floors') {
-    const rc = encodeURIComponent(searchParams.get('revenueCircleId') || '');
-    target = `/GetFloors?RevenueCircleId=${rc}`;
-  } else if (action === 'areas') {
-    const id = encodeURIComponent(searchParams.get('tehsilId') || '');
-    const town = encodeURIComponent(searchParams.get('town') || '');
-    const rc = encodeURIComponent(searchParams.get('revenueCircleId') || '');
-    target = `/PropertyAreaByLandInfo?TehsilId=${id}&town=${town}&RevenueCircleId=${rc}`;
-  } else if (action === 'classifications') {
-    const id = encodeURIComponent(searchParams.get('tehsilId') || '');
-    const town = encodeURIComponent(searchParams.get('town') || '');
-    const rc = encodeURIComponent(searchParams.get('revenueCircleId') || '');
-    const areaName = encodeURIComponent(searchParams.get('propertyAreaName') || '');
-    target = `/AllLandClassificationsByPropertyArea?PropertyAreaName=${areaName}&revenueCircleId=${rc}&tehsilId=${id}&town=${town}`;
-  } else if (action === 'locations') {
-    const id = encodeURIComponent(searchParams.get('tehsilId') || '');
-    const town = encodeURIComponent(searchParams.get('town') || '');
-    const rc = encodeURIComponent(searchParams.get('revenueCircleId') || '');
-    const areaId = encodeURIComponent(searchParams.get('propertyAreaId') || '');
-    const classId = encodeURIComponent(searchParams.get('landClassificationId') || '');
-    target = `/AllLocationsByPropertyAreaId?tehsilId=${id}&town=${town}&PropertyAreaID=${areaId}&revenueCircleId=${rc}&landClassificationId=${classId}`;
-  } else {
-    return NextResponse.json({ error: 'Unsupported action' }, { status: 400 });
+    return NextResponse.json({ items: uniqueSorted(ROWS.map((r) => r[0])).map((name) => ({ id: name, name })) });
   }
 
-  const result = await fetchPunjabApi(target);
-  if (!result.ok) {
-    return NextResponse.json({ error: result.error }, { status: result.status });
+  if (action === 'tehsils') {
+    const list = uniqueSorted(ROWS.filter((r) => !district || r[0] === district).map((r) => r[1]));
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
   }
 
-  const list = Array.isArray(result.data)
-    ? result.data
-        .filter((item) => item && item.Name && item.Name !== 'No Data Exist')
-        .map((item) => ({
-          id: item.Id ?? item.IdString ?? item.Name,
-          name: String(item.Name).trim(),
-        }))
-    : [];
+  if (action === 'towns') {
+    const list = uniqueSorted(
+      ROWS.filter((r) => (!district || r[0] === district) && (!tehsil || r[1] === tehsil)).map((r) => r[2])
+    );
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
+  }
 
-  return NextResponse.json({ items: list });
+  if (action === 'circles') {
+    const list = uniqueSorted(
+      ROWS.filter(
+        (r) => (!district || r[0] === district) && (!tehsil || r[1] === tehsil) && (!town || r[2] === town)
+      ).map((r) => r[3])
+    );
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
+  }
+
+  if (action === 'areas') {
+    const list = uniqueSorted(
+      ROWS.filter(
+        (r) =>
+          (!district || r[0] === district) &&
+          (!tehsil || r[1] === tehsil) &&
+          (!town || r[2] === town) &&
+          (!circle || r[3] === circle)
+      ).map((r) => r[4])
+    );
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
+  }
+
+  if (action === 'classifications') {
+    const list = uniqueSorted(
+      ROWS.filter(
+        (r) =>
+          (!district || r[0] === district) &&
+          (!tehsil || r[1] === tehsil) &&
+          (!town || r[2] === town) &&
+          (!circle || r[3] === circle) &&
+          (!area || r[4] === area)
+      ).map((r) => r[5])
+    );
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
+  }
+
+  if (action === 'locations') {
+    const list = uniqueSorted(
+      ROWS.filter(
+        (r) =>
+          (!district || r[0] === district) &&
+          (!tehsil || r[1] === tehsil) &&
+          (!town || r[2] === town) &&
+          (!circle || r[3] === circle) &&
+          (!area || r[4] === area) &&
+          (!classification || r[5] === classification)
+      ).map((r) => r[6])
+    );
+    return NextResponse.json({ items: list.map((name) => ({ id: name, name })) });
+  }
+
+  return NextResponse.json({ error: 'Unsupported action' }, { status: 400 });
 }
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const payload = {
-      Tehsilid: Number(body.tehsilId) || 0,
-      Town: String(body.town || ''),
-      MarlaQuantity: String(body.marlaQuantity || '1'),
-      Floorid: Number(body.floorId) || 2,
-      Location: String(body.location || ''),
-      PropertyAreaId: Number(body.propertyAreaId) || 0,
-      RevenueCircleId: Number(body.revenueCircleId) || 0,
-      LandClassificationId: Number(body.landClassificationId) || 11,
-      PropertyAreaName: String(body.propertyAreaName || ''),
-    };
+    const { district, tehsil, town, circle, area, classification, location, marlaQuantity } = body;
+    const match = ROWS.find(
+      (r) =>
+        (!district || r[0] === district) &&
+        (!tehsil || r[1] === tehsil) &&
+        (!town || r[2] === town) &&
+        (!circle || r[3] === circle) &&
+        (!area || r[4] === area) &&
+        (!classification || r[5] === classification) &&
+        (!location || r[6] === location)
+    );
 
-    const result = await fetchPunjabApi('/PropertyAreaRateByLandInfo', payload);
-    if (!result.ok) {
-      return NextResponse.json({ error: result.error }, { status: result.status });
+    if (!match) {
+      return NextResponse.json({ error: 'No matching DC valuation record found' }, { status: 404 });
     }
 
-    const d = result.data || {};
-    const dcRate = Number(d.DCRate || d.DCRateString || 0);
-    const sqFtRate = Number(d.SqFtRateString || d.SqFtRate || 0);
-    const marlaQty = Math.max(0, Number(payload.MarlaQuantity) || 1);
+    const dcRate = Number(match[7] || 0);
+    const sqFtRate = Number(match[8] || 0);
+    const marlaQty = Math.max(0, Number(marlaQuantity) || 1);
 
     return NextResponse.json({
+      district: match[0],
+      tehsil: match[1],
+      town: match[2],
+      circle: match[3],
+      propertyAreaName: match[4],
+      classification: match[5],
+      location: match[6],
       dcRate,
       sqFtRate,
-      unit: d.DCRateUnit || 'Marla',
-      propertyAreaName: d.PropertyAreaName || payload.PropertyAreaName,
-      isCantonment: Boolean(d.isContonment),
+      unit: 'Marla',
       marlaQuantity: marlaQty,
       totalLandValue: Math.round(dcRate * marlaQty),
     });
