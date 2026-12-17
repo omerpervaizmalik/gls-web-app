@@ -4,7 +4,7 @@ const BASE = 'https://es.punjab-zameen.gov.pk/eStampCitizenPortal/api/Proxy/Loca
 
 async function fetchPunjabApi(pathWithQuery, jsonBody = null) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const opts = {
       method: 'POST',

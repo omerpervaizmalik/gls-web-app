@@ -36,6 +36,7 @@ export {
   PUNJAB_UIPT_PROPERTY_TYPES,
   PUNJAB_UIPT_BUILDING_TYPES,
   DEFAULT_PUNJAB_UIPT_RULES,
+  PUNJAB_UIPT_DC_RATE_DIRECTORY,
   calculatePunjabUiptTax
 } from './punjab-uipt.js';
 export {

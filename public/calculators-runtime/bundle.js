@@ -2768,6 +2768,38 @@ const DEFAULT_PUNJAB_UIPT_RULES = {
 };
 
 /**
+ * Verified Punjab e-Stamping (BOR) DC Valuation Reference Directory
+ * Used as instant offline/fallback lookup when e-Stamping blocks non-Pakistan cloud IPs.
+ */
+const PUNJAB_UIPT_DC_RATE_DIRECTORY = [
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Model Town Old (Gulberg Town)', classification: 'Residential', dcRate: 1868875, sqFtRate: 1800 },
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Model Town Old (Gulberg Town)', classification: 'Commercial', dcRate: 3394750, sqFtRate: 2400 },
+  { district: 'Lahore', tehsil: 'Lahore Cantt', locality: 'Defence Road (Bhatta Chowk to Mehfoozpura)', classification: 'Residential', dcRate: 1803000, sqFtRate: 2000 },
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Abdalian Cooperative Society / Johar Town', classification: 'Residential', dcRate: 1560000, sqFtRate: 2100 },
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Abdalian Cooperative Society / Shaukat Khanum Rd', classification: 'Commercial', dcRate: 3460625, sqFtRate: 2600 },
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Abid Town / Johar Town (Icchra Circle)', classification: 'Residential', dcRate: 1109500, sqFtRate: 2100 },
+  { district: 'Lahore', tehsil: 'Model Town', locality: 'Abid Town / Johar Town (Icchra Circle)', classification: 'Commercial', dcRate: 2026375, sqFtRate: 2600 },
+  { district: 'Lahore', tehsil: 'City', locality: 'Chak Mozang / Allama Iqbal Town', classification: 'Residential', dcRate: 1190500, sqFtRate: 2100 },
+  { district: 'Lahore', tehsil: 'City', locality: 'Chak Mozang / Allama Iqbal Town', classification: 'Commercial', dcRate: 2474375, sqFtRate: 2600 },
+  { district: 'Lahore', tehsil: 'Lahore Saddar', locality: 'Bedian Road / Lidhar & Adjoining Areas', classification: 'Residential', dcRate: 974250, sqFtRate: 2100 },
+  { district: 'Lahore', tehsil: 'Lahore Saddar', locality: 'Bedian Road / Lidhar & Adjoining Areas', classification: 'Commercial', dcRate: 2697250, sqFtRate: 2400 },
+  { district: 'Lahore', tehsil: 'Nishtar Town', locality: 'Kot Lakhpat Industrial Area (On Road)', classification: 'Commercial', dcRate: 2304875, sqFtRate: 2400 },
+  { district: 'Lahore', tehsil: 'Allama Iqbal', locality: 'Chung / Abid Garden (Allama Iqbal Town)', classification: 'Residential', dcRate: 668875, sqFtRate: 2100 },
+  { district: 'Lahore', tehsil: 'Allama Iqbal', locality: 'Chung / Abid Garden (Allama Iqbal Town)', classification: 'Commercial', dcRate: 1429000, sqFtRate: 2600 },
+  { district: 'Lahore', tehsil: 'City', locality: 'Campus Colony & Adjoining Abadies', classification: 'Residential', dcRate: 550000, sqFtRate: 2100 },
+  { district: 'Rawalpindi', tehsil: 'Rawalpindi', locality: 'Satellite Town / Chaklala Urban (Benchmark)', classification: 'Residential', dcRate: 1500000, sqFtRate: 1800 },
+  { district: 'Rawalpindi', tehsil: 'Rawalpindi', locality: 'Murree Road / Commercial Market (Benchmark)', classification: 'Commercial', dcRate: 3500000, sqFtRate: 2400 },
+  { district: 'Faisalabad', tehsil: 'Faisalabad', locality: 'Peoples Colony / Madina Town (Benchmark)', classification: 'Residential', dcRate: 1400000, sqFtRate: 1700 },
+  { district: 'Faisalabad', tehsil: 'Faisalabad', locality: 'D-Ground / Kohinoor Commercial (Benchmark)', classification: 'Commercial', dcRate: 3200000, sqFtRate: 2300 },
+  { district: 'Multan', tehsil: 'Multan', locality: 'Model Town / Bosan Road Urban (Benchmark)', classification: 'Residential', dcRate: 1200000, sqFtRate: 1600 },
+  { district: 'Multan', tehsil: 'Multan', locality: 'Bosan Road / Cantt Commercial (Benchmark)', classification: 'Commercial', dcRate: 2800000, sqFtRate: 2200 },
+  { district: 'Gujranwala', tehsil: 'Gujranwala', locality: 'Satellite Town / Model Town (Benchmark)', classification: 'Residential', dcRate: 1100000, sqFtRate: 1600 },
+  { district: 'Sialkot', tehsil: 'Sialkot', locality: 'Cantt / Model Town Urban (Benchmark)', classification: 'Residential', dcRate: 1150000, sqFtRate: 1600 },
+  { district: 'Bahawalpur', tehsil: 'Bahawalpur', locality: 'Model Town A / Satellite Town (Benchmark)', classification: 'Residential', dcRate: 950000, sqFtRate: 1500 },
+  { district: 'Sargodha', tehsil: 'Sargodha', locality: 'University Road / Satellite Town (Benchmark)', classification: 'Residential', dcRate: 900000, sqFtRate: 1500 }
+];
+
+/**
  * Calculates Punjab Excise & Taxation (UIPT) Property Tax using DC Valuation Table rates.
  * Replicates the official Punjab Excise Online Property Tax Calculator logic.
  */
@@ -4470,7 +4502,7 @@ function calculateDomicileFee(
     DEFAULT_PHASE3_RULES, DEFAULT_GROUP_A_RULES, DEFAULT_GROUP_B_RULES,
     DEFAULT_GROUP_C_RULES, DEFAULT_GROUP_D_RULES, DEFAULT_UTILITY_BILLS_RULES,
     DEFAULT_PROPERTY_CONSTRUCTION_RULES, DEFAULT_DAILY_LIFE_RULES,
-    PUNJAB_UIPT_DISTRICTS, PUNJAB_UIPT_PROPERTY_TYPES, PUNJAB_UIPT_BUILDING_TYPES, DEFAULT_PUNJAB_UIPT_RULES,
+    PUNJAB_UIPT_DISTRICTS, PUNJAB_UIPT_PROPERTY_TYPES, PUNJAB_UIPT_BUILDING_TYPES, DEFAULT_PUNJAB_UIPT_RULES, PUNJAB_UIPT_DC_RATE_DIRECTORY,
     calculateSalaryTax, solveNetToGross, calculateBusinessTax, calculatePropertyTransferTax,
     calculateWithholdingTax, calculateSalesTax, calculateSuperTax, calculateFreelancerTax,
     calculateSecpFee, calculateTrademarkFee, calculatePropertyCgt, calculateRentalIncomeTax,

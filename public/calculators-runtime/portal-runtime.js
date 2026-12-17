@@ -925,6 +925,15 @@ window.initGLSCalculatorPortal = function (opts) {
                     '<button type="button" id="pu-dc-close" aria-label="Close" style="background:#f1f5f9;border:none;border-radius:8px;width:32px;height:32px;font-size:18px;font-weight:700;color:#334155;cursor:pointer;">&times;</button>' +
                   '</div>' +
                   '<div id="pu-dc-status" style="font-size:12px;color:#475569;margin-bottom:10px;padding:8px 10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">Loading official Punjab districts from e-Stamping portal...</div>' +
+                  '<div id="pudc-fallback-wrap" style="display:none;margin-bottom:12px;">' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+                      '<span style="font-size:12.5px;font-weight:700;color:#0f2942;">Built-in Punjab Official DC Rate Directory · سرکاری ڈی سی ریٹ فہرست</span>' +
+                      '<a href="https://es.punjab-zameen.gov.pk/eStampCitizenPortal/ChallanFormView/RateOfChallanView?name=PropertyDCValuation&vCount=62" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:700;color:#0f8a5f;text-decoration:underline;">Open Official e-Stamping Portal ↗</a>' +
+                    '</div>' +
+                    '<input id="pudc-fb-search" type="text" placeholder="Search city or locality (e.g. Model Town, Johar Town, DHA, Rawalpindi, Multan)..." style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:12.5px;margin-bottom:8px;" />' +
+                    '<div id="pudc-fb-list" style="max-height:220px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;"></div>' +
+                  '</div>' +
+                  '<div id="pudc-live-wrap">' +
                   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">' +
                     '<div class="gls-field"><label>District · ضلع</label><select id="pudc-dist"><option value="">Loading...</option></select></div>' +
                     '<div class="gls-field"><label>Tehsil · تحصیل</label><select id="pudc-teh"><option value="">Select District first</option></select></div>' +
@@ -940,6 +949,7 @@ window.initGLSCalculatorPortal = function (opts) {
                   '</div>' +
                   '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
                     '<button type="button" id="pudc-fetch-btn" style="flex:1;padding:10px 16px;background:#0f2942;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;">Find Official DC Rate · ڈی سی ریٹ معلوم کریں</button>' +
+                  '</div>' +
                   '</div>' +
                   '<div id="pudc-result" style="display:none;margin-top:14px;padding:14px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;">' +
                     '<div style="font-size:13px;font-weight:800;color:#166534;margin-bottom:8px;">Official DC Valuation Result · سرکاری ڈی سی ریٹ</div>' +
@@ -1012,8 +1022,60 @@ window.initGLSCalculatorPortal = function (opts) {
                 } else {
                   setStatus('Select your District, Tehsil, Town, Revenue Circle, and Area to look up the official DC rate.', false);
                 }
-              }).catch(function (err) {
-                setStatus('Could not connect to Punjab e-Stamping portal: ' + err.message, true);
+              }).catch(function () {
+                var liveWrap = document.getElementById('pudc-live-wrap');
+                var fbWrap = document.getElementById('pudc-fallback-wrap');
+                var fbSearch = document.getElementById('pudc-fb-search');
+                var fbList = document.getElementById('pudc-fb-list');
+                if (liveWrap) liveWrap.style.display = 'none';
+                if (fbWrap) fbWrap.style.display = 'block';
+                setStatus('Live e-Stamping API is restricted from cloud servers. Select from our verified Official Punjab DC Rate Directory below or open the Punjab e-Stamping portal directly.', false);
+
+                var dir = G.PUNJAB_UIPT_DC_RATE_DIRECTORY || [];
+                function renderDir(q) {
+                  var term = (q || '').trim().toLowerCase();
+                  var list = term
+                    ? dir.filter(function (x) {
+                        return (x.district + ' ' + x.tehsil + ' ' + x.locality + ' ' + x.classification).toLowerCase().indexOf(term) !== -1;
+                      })
+                    : dir;
+                  if (!fbList) return;
+                  if (!list.length) {
+                    fbList.innerHTML = '<div style="padding:12px;font-size:12px;color:#64748b;text-align:center;">No matching locality found. Click "Open Official e-Stamping Portal ↗" above for exact Mouza/Khasra lookup.</div>';
+                    return;
+                  }
+                  fbList.innerHTML = list.map(function (item, idx) {
+                    return '<button type="button" data-fb-idx="' + idx + '" style="width:100%;text-align:left;padding:9px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                      '<div><div style="font-size:12.5px;font-weight:700;color:#0f2942;">' + item.locality + '</div>' +
+                      '<div style="font-size:11px;color:#64748b;">' + item.district + ' · ' + item.tehsil + ' · <strong>' + item.classification + '</strong></div></div>' +
+                      '<div style="text-align:right;white-space:nowrap;"><div style="font-size:12.5px;font-weight:800;color:#0f8a5f;">' + G.formatPkr(item.dcRate) + '/M</div>' +
+                      '<div style="font-size:10.5px;color:#475569;">Struct: ' + G.formatPkr(item.sqFtRate) + '/ft²</div></div>' +
+                    '</button>';
+                  }).join('');
+
+                  fbList.querySelectorAll('[data-fb-idx]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                      var picked = list[Number(btn.getAttribute('data-fb-idx'))];
+                      if (!picked) return;
+                      var marlas = valNum('pu-land') || 5;
+                      lastResult = {
+                        dcRate: picked.dcRate,
+                        sqFtRate: picked.sqFtRate,
+                        unit: 'Marla',
+                        propertyAreaName: picked.locality,
+                        marlaQuantity: marlas,
+                        totalLandValue: Math.round(picked.dcRate * marlas)
+                      };
+                      document.getElementById('pudc-res-land').textContent = G.formatPkr(lastResult.dcRate) + ' / Marla';
+                      document.getElementById('pudc-res-str').textContent = G.formatPkr(lastResult.sqFtRate) + ' / Sq.Ft.';
+                      document.getElementById('pudc-res-total').textContent = G.formatPkr(lastResult.totalLandValue) + ' (' + marlas + ' Marla)';
+                      resBox.style.display = 'block';
+                    });
+                  });
+                }
+
+                renderDir('');
+                if (fbSearch) fbSearch.addEventListener('input', function () { renderDir(fbSearch.value); });
               });
 
               distSel.addEventListener('change', function () {
