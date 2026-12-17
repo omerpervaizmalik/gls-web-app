@@ -55,15 +55,16 @@ window.initGLSCalculatorPortal = function (opts) {
         { id: 'courtfee', portal: 'tax-legal', group: 'legal-islamic', num: 22, en: 'Civil Court Fee' },
         { id: 'zakat', portal: 'tax-legal', group: 'legal-islamic', num: 23, en: 'Zakat Calculator' },
 
-        /* Portal 2: Property & Construction (8) */
+        /* Portal 2: Property & Construction (9) */
         { id: 'property', portal: 'property-portal', group: 'property-tax', num: 1, en: 'Property 236C/236K' },
         { id: 'propertycgt', portal: 'property-portal', group: 'property-tax', num: 2, en: 'Property CGT (37)' },
         { id: 'stampduty', portal: 'property-portal', group: 'property-tax', num: 3, en: 'Punjab e-Stamp' },
-        { id: 'annualproptax', portal: 'property-portal', group: 'property-tax', num: 4, en: 'Annual Prop. Tax' },
-        { id: 'landunits', portal: 'property-portal', group: 'property-land-build', num: 5, en: 'Land Units (Marla)' },
-        { id: 'plotarea', portal: 'property-portal', group: 'property-land-build', num: 6, en: 'Plot Area & Sizes' },
-        { id: 'construction', portal: 'property-portal', group: 'property-land-build', num: 7, en: 'House Construction' },
-        { id: 'brickwall', portal: 'property-portal', group: 'property-land-build', num: 8, en: 'Brick & Cement Wall' },
+        { id: 'punjabuipt', portal: 'property-portal', group: 'property-tax', num: 4, en: 'Punjab Excise UIPT' },
+        { id: 'annualproptax', portal: 'property-portal', group: 'property-tax', num: 5, en: 'Annual Prop. Tax' },
+        { id: 'landunits', portal: 'property-portal', group: 'property-land-build', num: 6, en: 'Land Units (Marla)' },
+        { id: 'plotarea', portal: 'property-portal', group: 'property-land-build', num: 7, en: 'Plot Area & Sizes' },
+        { id: 'construction', portal: 'property-portal', group: 'property-land-build', num: 8, en: 'House Construction' },
+        { id: 'brickwall', portal: 'property-portal', group: 'property-land-build', num: 9, en: 'Brick & Cement Wall' },
 
         /* Portal 3: Utility Bills & Solar (5) */
         { id: 'electax', portal: 'utility-bills', group: 'utility-bills', num: 1, en: 'Electricity Tax Cert (235)' },
@@ -681,6 +682,561 @@ window.initGLSCalculatorPortal = function (opts) {
                 (r.registrationFee ? row('Sub-Registrar Fee', G.formatPkr(r.registrationFee)) : '') +
               '</div><div class="gls-note">' + r.note + '</div>' +
               ctaHtml('Legal Drafting & Conveyancing', 'بیع نامہ، کرایہ نامہ، مختارنامہ اور قانونی معاہدوں کی تیاری');
+          }
+        },
+        punjabuipt: {
+          _state: {
+            portions: [
+              { portionType: 'Ground', portionNo: '51', portionDisplayNo: 'Floor', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 1800000, structureRate: 1000 }
+            ],
+            editIndex: -1
+          },
+          renderInputs: function () {
+            var self = this;
+            var districts = G.PUNJAB_UIPT_DISTRICTS || [];
+            var propTypes = G.PUNJAB_UIPT_PROPERTY_TYPES || [];
+            var bldgTypes = G.PUNJAB_UIPT_BUILDING_TYPES || [];
+
+            var distOpts = districts.map(function (d) {
+              return '<option value="' + d.id + '"' + (d.id === '180' ? ' selected' : '') + '>' + d.name + '</option>';
+            }).join('');
+            var propOpts = propTypes.map(function (p) {
+              return '<option value="' + p.id + '"' + (p.id === '10' ? ' selected' : '') + '>' + p.name + '</option>';
+            }).join('');
+            var bldgOpts = bldgTypes.map(function (b) {
+              return '<option value="' + b.id + '">' + b.name + (b.category === 'residential' ? ' (Residential)' : '') + '</option>';
+            }).join('');
+
+            inputsPanel.innerHTML =
+              headingHtml('punjabuipt', 'Punjab Excise Property Tax Calculator (UIPT)', 'Government of Punjab — UIPT Property Information System Replica (All 38 Districts, DC Slabs & Multi-Portion Support)') +
+              '<div class="gls-field-row">' +
+                '<div class="gls-field"><label>District · ضلع</label><select id="pu-district">' + distOpts + '</select></div>' +
+                '<div class="gls-field"><label>Tehsil · تحصیل</label><select id="pu-tehsil"></select></div>' +
+              '</div>' +
+              '<div class="gls-field-row">' +
+                '<div class="gls-field"><label>Total Land Area (Marla) · کل رقبہ (مرلہ)</label><input id="pu-land" type="number" value="5" min="0" step="0.25" /></div>' +
+                '<div class="gls-field"><label>Property Type · پراپرٹی کی قسم</label><select id="pu-prop-type">' + propOpts + '</select></div>' +
+              '</div>' +
+              '<div id="pu-hotel-wrap" class="gls-field-row" style="display:none">' +
+                '<div class="gls-field"><label>Hotel Sub Type</label><select id="pu-hotel-sub"><option value="1" selected>Hotel</option><option value="2">Guest House</option><option value="3">Motel</option></select></div>' +
+                '<div class="gls-field" id="pu-hotel-cat-wrap"><label>Hotel Category</label><select id="pu-hotel-cat"><option value="1">Star Hotel (3× Valuation)</option><option value="0" selected>Non Star Hotel (2× Valuation)</option></select></div>' +
+              '</div>' +
+              '<div id="pu-openplot-wrap" style="display:none">' +
+                '<div style="margin:6px 0 8px;">' +
+                  '<button type="button" class="pu-open-dc-modal-btn" style="width:100%;padding:8px 12px;background:#eef6ff;color:#0f2942;border:1px solid #93c5fd;border-radius:10px;font-weight:700;font-size:12.5px;cursor:pointer;">🔍 Find Official Area DC Rate (Punjab e-Stamp) · علاقے کا ڈی سی ریٹ معلوم کریں</button>' +
+                '</div>' +
+                '<div class="gls-field-row">' +
+                  '<div class="gls-field"><label>Open Plot Category</label><select id="pu-open-cat"><option value="Residential" selected>Residential</option><option value="Commercial">Commercial</option><option value="Industrial">Industrial</option></select></div>' +
+                  '<div class="gls-field"><label>DC Land Rate / Marla (Rs.)</label><input id="pu-open-dc" type="number" value="2000000" min="0" step="50000" /></div>' +
+                '</div>' +
+                '<div class="gls-field"><label>Structure Rate / Sq.Ft. (Rs., optional)</label><input id="pu-open-str" type="number" value="0" min="0" step="100" /></div>' +
+              '</div>' +
+              '<div id="pu-portions-wrap">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 6px;border-top:1px solid rgba(15,41,66,0.1);padding-top:10px;">' +
+                  '<span style="font-size:12px;font-weight:700;color:#0f2942;">Portion &amp; Building Details · منزل اور عمارت کی تفصیل</span>' +
+                  '<button type="button" class="pu-open-dc-modal-btn" style="padding:5px 10px;background:#eef6ff;color:#0f2942;border:1px solid #93c5fd;border-radius:8px;font-weight:700;font-size:11.5px;cursor:pointer;">🔍 Find Area DC Rate · ڈی سی ریٹ معلوم کریں</button>' +
+                '</div>' +
+                '<div class="gls-field-row">' +
+                  '<div class="gls-field"><label>Portion Type</label><select id="pu-p-type"><option value="Ground" selected>Ground</option><option value="Floor">Floor</option><option value="Basement">Basement</option></select></div>' +
+                  '<div class="gls-field"><label>Portion No.</label><select id="pu-p-no"><option value="51">Floor</option></select></div>' +
+                '</div>' +
+                '<div class="gls-field-row">' +
+                  '<div class="gls-field"><label>Covered Area (Sq.Ft.)</label><input id="pu-p-area" type="number" value="1000" min="0" step="50" /></div>' +
+                  '<div class="gls-field"><label>Building Type · عمارت کی قسم</label><select id="pu-p-bldg">' + bldgOpts + '</select></div>' +
+                '</div>' +
+                '<div class="gls-field-row">' +
+                  '<div class="gls-field"><label>Land Rate / Marla (DC Rate, Rs.)</label><input id="pu-p-dc" type="number" value="1800000" min="0" step="50000" /></div>' +
+                  '<div class="gls-field"><label>Structure Rate / Sq.Ft. (Rs.)</label><input id="pu-p-str" type="number" value="1000" min="0" step="100" /></div>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+                  '<button type="button" id="pu-add-btn" class="gls-btn" style="flex:1;padding:8px 14px;background:#0f8a5f;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;">+ Add Portion</button>' +
+                  '<button type="button" id="pu-reset-btn" class="gls-btn" style="padding:8px 14px;background:#eef3f8;color:#0f2942;border:1px solid #cbd5e1;border-radius:10px;font-weight:600;cursor:pointer;">Reset</button>' +
+                '</div>' +
+                '<div id="pu-portions-list"></div>' +
+              '</div>';
+
+            function populateTehsils() {
+              var dId = valStr('pu-district');
+              var dObj = districts.find(function (d) { return d.id === dId; }) || districts[0];
+              var tEl = document.getElementById('pu-tehsil');
+              if (!tEl || !dObj) return;
+              tEl.innerHTML = (dObj.tehsils || []).map(function (t) {
+                return '<option value="' + t.id + '">' + t.name + '</option>';
+              }).join('');
+            }
+
+            function populatePortionNos() {
+              var pt = valStr('pu-p-type');
+              var noEl = document.getElementById('pu-p-no');
+              if (!noEl) return;
+              if (pt === 'Ground') {
+                noEl.innerHTML = '<option value="51">Floor</option>';
+              } else if (pt === 'Floor') {
+                var html = '';
+                for (var i = 1; i <= 39; i += 1) html += '<option value="' + (51 + i) + '">' + i + '</option>';
+                noEl.innerHTML = html;
+              } else {
+                var bhtml = '';
+                for (var j = 1; j <= 39; j += 1) bhtml += '<option value="' + j + '">' + j + '</option>';
+                noEl.innerHTML = bhtml;
+              }
+            }
+
+            function syncConditionalUI() {
+              var pt = valStr('pu-prop-type');
+              var hotelWrap = document.getElementById('pu-hotel-wrap');
+              var hotelCatWrap = document.getElementById('pu-hotel-cat-wrap');
+              var openWrap = document.getElementById('pu-openplot-wrap');
+              var portionsWrap = document.getElementById('pu-portions-wrap');
+              if (hotelWrap) hotelWrap.style.display = pt === '218' ? '' : 'none';
+              if (hotelCatWrap) hotelCatWrap.style.display = valStr('pu-hotel-sub') === '1' ? '' : 'none';
+              if (openWrap) openWrap.style.display = pt === '40' ? '' : 'none';
+              if (portionsWrap) portionsWrap.style.display = (pt === '40' || pt === '110') ? 'none' : '';
+            }
+
+            function renderPortionsTable() {
+              var box = document.getElementById('pu-portions-list');
+              if (!box) return;
+              if (!self._state.portions.length) {
+                box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:8px;border:1px dashed #cbd5e1;border-radius:8px;text-align:center;">No portions added yet. Fill fields above and click <strong>+ Add Portion</strong>.</div>';
+                return;
+              }
+              var rowsHtml = self._state.portions.map(function (p, idx) {
+                var bObj = bldgTypes.find(function (b) { return b.id === String(p.buildingTypeId); });
+                var bName = bObj ? bObj.name : 'House';
+                var pLabel = p.portionType === 'Ground' ? 'Ground Floor' : (p.portionType + ' ' + (p.portionDisplayNo || p.portionNo));
+                return '<tr style="border-top:1px solid #e2e8f0;">' +
+                  '<td style="padding:6px 4px;font-weight:600;">' + pLabel + '</td>' +
+                  '<td style="padding:6px 4px;">' + bName + '</td>' +
+                  '<td style="padding:6px 4px;text-align:right;">' + Number(p.coveredAreaSqFt).toLocaleString('en-PK') + '</td>' +
+                  '<td style="padding:6px 4px;text-align:right;">' + Number(p.dcRate).toLocaleString('en-PK') + '</td>' +
+                  '<td style="padding:6px 4px;text-align:right;">' + Number(p.structureRate).toLocaleString('en-PK') + '</td>' +
+                  '<td style="padding:6px 4px;text-align:right;white-space:nowrap;">' +
+                    '<button type="button" data-pu-edit="' + idx + '" style="font-size:11px;padding:2px 6px;margin-right:4px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">Edit</button>' +
+                    '<button type="button" data-pu-del="' + idx + '" style="font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;cursor:pointer;">Del</button>' +
+                  '</td></tr>';
+              }).join('');
+              box.innerHTML =
+                '<div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;">' +
+                  '<table style="width:100%;border-collapse:collapse;font-size:11.5px;">' +
+                    '<thead><tr style="background:#f8fafc;color:#475569;text-align:left;">' +
+                      '<th style="padding:6px 4px;">Portion</th><th style="padding:6px 4px;">Type</th><th style="padding:6px 4px;text-align:right;">Sq.Ft.</th><th style="padding:6px 4px;text-align:right;">DC/Marla</th><th style="padding:6px 4px;text-align:right;">Struct.</th><th style="padding:6px 4px;text-align:right;">Action</th>' +
+                    '</tr></thead><tbody>' + rowsHtml + '</tbody>' +
+                  '</table></div>';
+
+              box.querySelectorAll('[data-pu-edit]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  var idx = Number(btn.getAttribute('data-pu-edit'));
+                  var p = self._state.portions[idx];
+                  if (!p) return;
+                  self._state.editIndex = idx;
+                  document.getElementById('pu-p-type').value = p.portionType;
+                  populatePortionNos();
+                  document.getElementById('pu-p-no').value = String(p.portionNo);
+                  document.getElementById('pu-p-area').value = p.coveredAreaSqFt;
+                  document.getElementById('pu-p-bldg').value = String(p.buildingTypeId);
+                  document.getElementById('pu-p-dc').value = p.dcRate;
+                  document.getElementById('pu-p-str').value = p.structureRate;
+                  var addBtn = document.getElementById('pu-add-btn');
+                  if (addBtn) addBtn.textContent = 'Update Portion';
+                });
+              });
+              box.querySelectorAll('[data-pu-del]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  var idx = Number(btn.getAttribute('data-pu-del'));
+                  self._state.portions.splice(idx, 1);
+                  self._state.editIndex = -1;
+                  var addBtn = document.getElementById('pu-add-btn');
+                  if (addBtn) addBtn.textContent = '+ Add Portion';
+                  renderPortionsTable();
+                  self.compute();
+                });
+              });
+            }
+
+            populateTehsils();
+            populatePortionNos();
+            syncConditionalUI();
+            renderPortionsTable();
+
+            var distEl = document.getElementById('pu-district');
+            if (distEl) distEl.addEventListener('change', function () { populateTehsils(); self.compute(); });
+            var ptEl = document.getElementById('pu-prop-type');
+            if (ptEl) ptEl.addEventListener('change', function () { syncConditionalUI(); self.compute(); });
+            var hsEl = document.getElementById('pu-hotel-sub');
+            if (hsEl) hsEl.addEventListener('change', function () { syncConditionalUI(); self.compute(); });
+            var pTypeEl = document.getElementById('pu-p-type');
+            if (pTypeEl) pTypeEl.addEventListener('change', populatePortionNos);
+
+            var addBtn = document.getElementById('pu-add-btn');
+            if (addBtn) {
+              addBtn.addEventListener('click', function () {
+                var pType = valStr('pu-p-type');
+                var noEl = document.getElementById('pu-p-no');
+                var pNo = noEl ? noEl.value : '51';
+                var pDisp = noEl && noEl.selectedIndex >= 0 ? noEl.options[noEl.selectedIndex].text : 'Floor';
+                var item = {
+                  portionType: pType,
+                  portionNo: pNo,
+                  portionDisplayNo: pDisp,
+                  coveredAreaSqFt: valNum('pu-p-area'),
+                  buildingTypeId: valStr('pu-p-bldg'),
+                  dcRate: valNum('pu-p-dc'),
+                  structureRate: valNum('pu-p-str')
+                };
+                if (self._state.editIndex >= 0) {
+                  self._state.portions[self._state.editIndex] = item;
+                  self._state.editIndex = -1;
+                  addBtn.textContent = '+ Add Portion';
+                } else {
+                  self._state.portions.push(item);
+                }
+                renderPortionsTable();
+                self.compute();
+              });
+            }
+
+            var resetBtn = document.getElementById('pu-reset-btn');
+            if (resetBtn) {
+              resetBtn.addEventListener('click', function () {
+                self._state.portions = [];
+                self._state.editIndex = -1;
+                if (addBtn) addBtn.textContent = '+ Add Portion';
+                renderPortionsTable();
+                self.compute();
+              });
+            }
+
+            // Official Punjab e-Stamping DC Rate Lookup Popup Modal
+            function openDcRateModal() {
+              var existing = document.getElementById('pu-dc-modal');
+              if (existing) existing.remove();
+
+              var modal = document.createElement('div');
+              modal.id = 'pu-dc-modal';
+              modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.58);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+              modal.innerHTML =
+                '<div style="background:#ffffff;border-radius:18px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(15,41,66,0.28);padding:20px 22px;font-family:inherit;">' +
+                  '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">' +
+                    '<div>' +
+                      '<div style="font-size:17px;font-weight:800;color:#0f2942;">Official Punjab DC Rate Lookup (e-Stamping BOR)</div>' +
+                      '<div class="ur-nastaliq" style="font-size:13px;color:#0f8a5f;margin-top:2px;">پنجاب بورڈ آف ریونیو کے مطابق اپنے علاقے کا سرکاری ڈی سی لینڈ اور اسٹرکچر ریٹ معلوم کریں</div>' +
+                    '</div>' +
+                    '<button type="button" id="pu-dc-close" aria-label="Close" style="background:#f1f5f9;border:none;border-radius:8px;width:32px;height:32px;font-size:18px;font-weight:700;color:#334155;cursor:pointer;">&times;</button>' +
+                  '</div>' +
+                  '<div id="pu-dc-status" style="font-size:12px;color:#475569;margin-bottom:10px;padding:8px 10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">Loading official Punjab districts from e-Stamping portal...</div>' +
+                  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">' +
+                    '<div class="gls-field"><label>District · ضلع</label><select id="pudc-dist"><option value="">Loading...</option></select></div>' +
+                    '<div class="gls-field"><label>Tehsil · تحصیل</label><select id="pudc-teh"><option value="">Select District first</option></select></div>' +
+                    '<div class="gls-field"><label>Town / City · ٹاؤن / شہر</label><select id="pudc-town"><option value="">Select Tehsil first</option></select></div>' +
+                    '<div class="gls-field"><label>Revenue Circle · ریونیو سرکل</label><select id="pudc-circle"><option value="">Select Town first</option></select></div>' +
+                    '<div class="gls-field"><label>Floor · منزل</label><select id="pudc-floor"><option value="2">Ground Floor</option></select></div>' +
+                    '<div class="gls-field"><label>Filter Area / Locality · علاقہ تلاش کریں</label><input id="pudc-area-filter" type="text" placeholder="Type e.g. Model Town, DHA, Gulberg..." /></div>' +
+                  '</div>' +
+                  '<div class="gls-field" style="margin-top:8px;"><label>Property Area / Locality · پراپرٹی کا علاقہ</label><select id="pudc-area"><option value="">Select Revenue Circle first</option></select></div>' +
+                  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;">' +
+                    '<div class="gls-field"><label>Land Classification · درجہ بندی</label><select id="pudc-class"><option value="">Select Area first</option></select></div>' +
+                    '<div class="gls-field"><label>Location / Road · لوکیشن</label><select id="pudc-loc"><option value="">Select Classification first</option></select></div>' +
+                  '</div>' +
+                  '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
+                    '<button type="button" id="pudc-fetch-btn" style="flex:1;padding:10px 16px;background:#0f2942;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;">Find Official DC Rate · ڈی سی ریٹ معلوم کریں</button>' +
+                  '</div>' +
+                  '<div id="pudc-result" style="display:none;margin-top:14px;padding:14px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;">' +
+                    '<div style="font-size:13px;font-weight:800;color:#166534;margin-bottom:8px;">Official DC Valuation Result · سرکاری ڈی سی ریٹ</div>' +
+                    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">' +
+                      '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #dcfce7;"><div style="font-size:11px;color:#475569;">DC Land Rate / Marla</div><div id="pudc-res-land" style="font-size:16px;font-weight:800;color:#0f2942;">—</div></div>' +
+                      '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #dcfce7;"><div style="font-size:11px;color:#475569;">DC Structure Rate / Sq.Ft.</div><div id="pudc-res-str" style="font-size:16px;font-weight:800;color:#0f2942;">—</div></div>' +
+                      '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #dcfce7;"><div style="font-size:11px;color:#475569;">Est. Land DC Value</div><div id="pudc-res-total" style="font-size:16px;font-weight:800;color:#0f8a5f;">—</div></div>' +
+                    '</div>' +
+                    '<div style="font-size:11.5px;color:#334155;margin-bottom:10px;"><strong>Formula:</strong> Total DC Value = (Land Area in Marlas &times; DC Land Rate) + (Covered Area in Sq.Ft. &times; DC Structure Rate)</div>' +
+                    '<button type="button" id="pudc-apply-btn" style="width:100%;padding:10px 16px;background:#0f8a5f;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;">✓ Apply Both Rates to Property Tax Calculator · کیلکولیٹر میں شامل کریں</button>' +
+                  '</div>' +
+                '</div>';
+
+              document.body.appendChild(modal);
+
+              var statusEl = document.getElementById('pu-dc-status');
+              var distSel = document.getElementById('pudc-dist');
+              var tehSel = document.getElementById('pudc-teh');
+              var townSel = document.getElementById('pudc-town');
+              var circSel = document.getElementById('pudc-circle');
+              var floorSel = document.getElementById('pudc-floor');
+              var areaFilter = document.getElementById('pudc-area-filter');
+              var areaSel = document.getElementById('pudc-area');
+              var classSel = document.getElementById('pudc-class');
+              var locSel = document.getElementById('pudc-loc');
+              var fetchBtn = document.getElementById('pudc-fetch-btn');
+              var resBox = document.getElementById('pudc-result');
+              var applyBtn = document.getElementById('pudc-apply-btn');
+
+              var allAreas = [];
+              var lastResult = null;
+
+              function setStatus(msg, isError) {
+                statusEl.textContent = msg;
+                statusEl.style.background = isError ? '#fef2f2' : '#f8fafc';
+                statusEl.style.color = isError ? '#b91c1c' : '#475569';
+                statusEl.style.borderColor = isError ? '#fecaca' : '#e2e8f0';
+              }
+
+              function fillSelect(el, items, placeholder) {
+                var html = '<option value="">' + placeholder + '</option>';
+                (items || []).forEach(function (it) {
+                  html += '<option value="' + String(it.id).replace(/"/g, '&quot;') + '">' + String(it.name) + '</option>';
+                });
+                el.innerHTML = html;
+              }
+
+              function apiGet(query) {
+                return fetch('/api/punjab-dc-rate?' + query).then(function (r) {
+                  return r.json().then(function (d) {
+                    if (!r.ok) throw new Error(d.error || 'Failed to load data');
+                    return d.items || [];
+                  });
+                });
+              }
+
+              document.getElementById('pu-dc-close').addEventListener('click', function () { modal.remove(); });
+              modal.addEventListener('click', function (e) { if (e.target === modal) modal.remove(); });
+
+              // Initial load: Districts (auto-select matching main district if found)
+              var mainDistEl = document.getElementById('pu-district');
+              var mainDistName = mainDistEl && mainDistEl.selectedIndex >= 0 ? mainDistEl.options[mainDistEl.selectedIndex].text.toLowerCase() : 'lahore';
+
+              apiGet('action=districts').then(function (items) {
+                fillSelect(distSel, items, 'Select District');
+                var match = items.find(function (d) { return d.name.toLowerCase() === mainDistName; }) || items.find(function (d) { return d.name.toLowerCase() === 'lahore'; });
+                if (match) {
+                  distSel.value = String(match.id);
+                  distSel.dispatchEvent(new Event('change'));
+                } else {
+                  setStatus('Select your District, Tehsil, Town, Revenue Circle, and Area to look up the official DC rate.', false);
+                }
+              }).catch(function (err) {
+                setStatus('Could not connect to Punjab e-Stamping portal: ' + err.message, true);
+              });
+
+              distSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(tehSel, [], 'Loading Tehsils...');
+                fillSelect(townSel, [], 'Select Tehsil first');
+                fillSelect(circSel, [], 'Select Town first');
+                fillSelect(areaSel, [], 'Select Circle first');
+                fillSelect(classSel, [], 'Select Area first');
+                fillSelect(locSel, [], 'Select Classification first');
+                if (!distSel.value) return;
+                setStatus('Loading Tehsils...', false);
+                apiGet('action=tehsils&districtId=' + encodeURIComponent(distSel.value)).then(function (items) {
+                  fillSelect(tehSel, items, 'Select Tehsil');
+                  setStatus('Select Tehsil to continue.', false);
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              tehSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(townSel, [], 'Loading Towns...');
+                fillSelect(circSel, [], 'Select Town first');
+                fillSelect(areaSel, [], 'Select Circle first');
+                fillSelect(classSel, [], 'Select Area first');
+                fillSelect(locSel, [], 'Select Classification first');
+                if (!tehSel.value) return;
+                setStatus('Loading Towns / Cities...', false);
+                apiGet('action=towns&tehsilId=' + encodeURIComponent(tehSel.value)).then(function (items) {
+                  fillSelect(townSel, items, 'Select Town / City');
+                  setStatus('Select Town / City to continue.', false);
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              townSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(circSel, [], 'Loading Revenue Circles...');
+                fillSelect(areaSel, [], 'Select Circle first');
+                fillSelect(classSel, [], 'Select Area first');
+                fillSelect(locSel, [], 'Select Classification first');
+                var townName = townSel.selectedIndex >= 0 ? townSel.options[townSel.selectedIndex].text : '';
+                if (!townSel.value) return;
+                setStatus('Loading Revenue Circles...', false);
+                apiGet('action=circles&tehsilId=' + encodeURIComponent(tehSel.value) + '&town=' + encodeURIComponent(townName)).then(function (items) {
+                  fillSelect(circSel, items, 'Select Revenue Circle');
+                  setStatus('Select Revenue Circle to load official localities.', false);
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              circSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(areaSel, [], 'Loading Areas...');
+                fillSelect(classSel, [], 'Select Area first');
+                fillSelect(locSel, [], 'Select Classification first');
+                areaFilter.value = '';
+                var townName = townSel.selectedIndex >= 0 ? townSel.options[townSel.selectedIndex].text : '';
+                if (!circSel.value) return;
+                setStatus('Loading Floors and Property Areas...', false);
+                Promise.all([
+                  apiGet('action=floors&revenueCircleId=' + encodeURIComponent(circSel.value)),
+                  apiGet('action=areas&tehsilId=' + encodeURIComponent(tehSel.value) + '&town=' + encodeURIComponent(townName) + '&revenueCircleId=' + encodeURIComponent(circSel.value))
+                ]).then(function (res) {
+                  var floors = res[0];
+                  allAreas = res[1];
+                  if (floors.length) {
+                    fillSelect(floorSel, floors, 'Select Floor');
+                    var gf = floors.find(function (f) { return String(f.id) === '2'; }) || floors[0];
+                    if (gf) floorSel.value = String(gf.id);
+                  }
+                  fillSelect(areaSel, allAreas, 'Select Property Area (' + allAreas.length + ' localities)');
+                  setStatus('Loaded ' + allAreas.length + ' official localities. Filter or select your Property Area.', false);
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              areaFilter.addEventListener('input', function () {
+                var q = areaFilter.value.trim().toLowerCase();
+                var filtered = q ? allAreas.filter(function (a) { return a.name.toLowerCase().indexOf(q) !== -1; }) : allAreas;
+                fillSelect(areaSel, filtered, 'Select Property Area (' + filtered.length + ' matches)');
+              });
+
+              areaSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(classSel, [], 'Loading Classifications...');
+                fillSelect(locSel, [], 'Select Classification first');
+                var townName = townSel.selectedIndex >= 0 ? townSel.options[townSel.selectedIndex].text : '';
+                var areaName = areaSel.selectedIndex >= 0 ? areaSel.options[areaSel.selectedIndex].text : '';
+                if (!areaSel.value) return;
+                setStatus('Loading Land Classifications...', false);
+                apiGet('action=classifications&tehsilId=' + encodeURIComponent(tehSel.value) + '&town=' + encodeURIComponent(townName) + '&revenueCircleId=' + encodeURIComponent(circSel.value) + '&propertyAreaName=' + encodeURIComponent(areaName)).then(function (items) {
+                  fillSelect(classSel, items, 'Select Classification');
+                  if (items.length === 1) {
+                    classSel.value = String(items[0].id);
+                    classSel.dispatchEvent(new Event('change'));
+                  } else {
+                    setStatus('Select Land Classification (Residential / Commercial).', false);
+                  }
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              classSel.addEventListener('change', function () {
+                resBox.style.display = 'none';
+                fillSelect(locSel, [], 'Loading Locations...');
+                var townName = townSel.selectedIndex >= 0 ? townSel.options[townSel.selectedIndex].text : '';
+                if (!classSel.value) return;
+                setStatus('Loading Locations...', false);
+                apiGet('action=locations&tehsilId=' + encodeURIComponent(tehSel.value) + '&town=' + encodeURIComponent(townName) + '&revenueCircleId=' + encodeURIComponent(circSel.value) + '&propertyAreaId=' + encodeURIComponent(areaSel.value) + '&landClassificationId=' + encodeURIComponent(classSel.value)).then(function (items) {
+                  fillSelect(locSel, items, 'Select Location');
+                  if (items.length === 1) {
+                    locSel.value = String(items[0].id);
+                  }
+                  setStatus('Ready! Click "Find Official DC Rate" to fetch the notified rate.', false);
+                }).catch(function (err) { setStatus(err.message, true); });
+              });
+
+              fetchBtn.addEventListener('click', function () {
+                var townName = townSel.selectedIndex >= 0 ? townSel.options[townSel.selectedIndex].text : '';
+                var areaName = areaSel.selectedIndex >= 0 ? areaSel.options[areaSel.selectedIndex].text : '';
+                var locName = locSel.selectedIndex >= 0 ? locSel.options[locSel.selectedIndex].text : '';
+                if (!tehSel.value || !circSel.value || !areaSel.value || !classSel.value || !locSel.value) {
+                  setStatus('Please complete District, Tehsil, Town, Revenue Circle, Area, Classification, and Location first.', true);
+                  return;
+                }
+                setStatus('Fetching official DC Rate from Punjab e-Stamping...', false);
+                fetch('/api/punjab-dc-rate', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    tehsilId: tehSel.value,
+                    town: townName,
+                    marlaQuantity: valNum('pu-land') || 5,
+                    floorId: floorSel.value || 2,
+                    location: locName,
+                    propertyAreaId: areaSel.value,
+                    revenueCircleId: circSel.value,
+                    landClassificationId: classSel.value,
+                    propertyAreaName: areaName
+                  })
+                }).then(function (r) {
+                  return r.json().then(function (d) {
+                    if (!r.ok) throw new Error(d.error || 'Failed to fetch DC rate');
+                    return d;
+                  });
+                }).then(function (d) {
+                  lastResult = d;
+                  document.getElementById('pudc-res-land').textContent = G.formatPkr(d.dcRate) + ' / ' + (d.unit || 'Marla');
+                  document.getElementById('pudc-res-str').textContent = G.formatPkr(d.sqFtRate) + ' / Sq.Ft.';
+                  document.getElementById('pudc-res-total').textContent = G.formatPkr(d.totalLandValue) + ' (' + d.marlaQuantity + ' Marla)';
+                  resBox.style.display = 'block';
+                  setStatus('Official DC rate fetched for ' + d.propertyAreaName + '!', false);
+                }).catch(function (err) {
+                  setStatus('Error fetching DC rate: ' + err.message, true);
+                });
+              });
+
+              applyBtn.addEventListener('click', function () {
+                if (!lastResult) return;
+                var pt = valStr('pu-prop-type');
+                if (pt === '40') {
+                  var oDc = document.getElementById('pu-open-dc');
+                  var oStr = document.getElementById('pu-open-str');
+                  if (oDc) oDc.value = lastResult.dcRate;
+                  if (oStr) oStr.value = lastResult.sqFtRate;
+                } else {
+                  var pDc = document.getElementById('pu-p-dc');
+                  var pStr = document.getElementById('pu-p-str');
+                  if (pDc) pDc.value = lastResult.dcRate;
+                  if (pStr) pStr.value = lastResult.sqFtRate;
+                  if (self._state.portions.length > 0) {
+                    self._state.portions.forEach(function (p) {
+                      p.dcRate = lastResult.dcRate;
+                      if (lastResult.sqFtRate > 0) p.structureRate = lastResult.sqFtRate;
+                    });
+                    renderPortionsTable();
+                  }
+                }
+                self.compute();
+                modal.remove();
+              });
+            }
+
+            inputsPanel.querySelectorAll('.pu-open-dc-modal-btn').forEach(function (btn) {
+              btn.addEventListener('click', openDcRateModal);
+            });
+          },
+          compute: function () {
+            var r = G.calculatePunjabUiptTax({
+              districtId: valStr('pu-district'),
+              tehsilId: valStr('pu-tehsil'),
+              landAreaMarla: valNum('pu-land'),
+              propertyTypeId: valStr('pu-prop-type'),
+              hotelSubType: valStr('pu-hotel-sub'),
+              hotelCategory: valStr('pu-hotel-cat'),
+              openPlotCategory: valStr('pu-open-cat'),
+              openPlotDCRate: valNum('pu-open-dc'),
+              openPlotStructureRate: valNum('pu-open-str'),
+              portions: this._state.portions
+            });
+
+            var breakdownHtml = '';
+            if (r.portionBreakdown && r.portionBreakdown.length > 0) {
+              breakdownHtml = '<div style="margin-top:10px;font-size:12px;font-weight:700;color:#0f2942;">Portion Valuation Breakdown</div>' +
+                '<div class="gls-rows">' +
+                r.portionBreakdown.map(function (b) {
+                  return row(b.label + ' (' + b.category + ')', G.formatPkr(b.totalValue));
+                }).join('') +
+                '</div>';
+            }
+
+            resultsPanel.innerHTML =
+              '<h2>DC Payable Tax Details (' + r.districtName + ')</h2><div class="gls-title-ur">پنجاب ایکسائز پراپرٹی ٹیکس (UIPT) کی تفصیل</div>' +
+              '<div class="gls-hero-metric"><div class="gls-hero-label">DC Calculated Tax (Annual) · سالانہ ڈی سی پراپرٹی ٹیکس</div><div class="gls-hero-value">' + G.formatPkr(r.dcCalculatedTax) + '</div></div>' +
+              '<div class="gls-rows">' +
+                row('Total Property Value (Rs.)', G.formatPkr(r.totalPropertyValue)) +
+                row('Property Value Residential (Rs.)', G.formatPkr(r.propertyValueResidential)) +
+                row('Property Value Commercial (Rs.)', G.formatPkr(r.propertyValueCommercial)) +
+                row('Tax Rate (' + r.slabLabel + ')', G.formatPercent(r.taxRate, 2) + ' (' + r.taxRate + ')') +
+                row('Residential Calculated Value (Rs.)', G.formatPkr(r.residentialCalculatedValue)) +
+                row('Commercial Calculated Value (Rs.)', G.formatPkr(r.commercialCalculatedValue)) +
+                row('DC Calculated Tax (Rs.)', G.formatPkr(r.dcCalculatedTax), true) +
+                row('With 5% Early Payment Rebate (by Sep 30)', G.formatPkr(r.netTaxAfterRebate)) +
+              '</div>' +
+              breakdownHtml +
+              '<div class="gls-note">' + r.note + '</div>' +
+              ctaHtml('Punjab Excise Property Tax Assessment & Appeals', 'پنجاب ایکسائز پراپرٹی ٹیکس اسیسمنٹ، پی ٹی ون اور اپیلز');
           }
         },
         annualproptax: {
@@ -1794,6 +2350,7 @@ window.initGLSCalculatorPortal = function (opts) {
           G.calculateProfessionalTax({ categoryId: 'professional_firm', numberOfYears: 3 }).totalPayable === 6000,
           G.calculateEcommerceTax({ sellingPrice: 5000, productCost: 2500, annualTurnover: 10000000 }).shopkeepers1PctAnnualTax === 100000,
           G.calculateStampDuty({ instrument: 'rent_agreement', monthlyRent: 100000, leaseYears: 1, advanceOrPagri: 200000 }).stampDuty === 39000,
+          G.calculatePunjabUiptTax({ districtId: '180', landAreaMarla: 5, propertyTypeId: '10', portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 1800000, structureRate: 1000 }] }).dcCalculatedTax === 8000,
           G.calculateAnnualPropertyTax({ city: 'punjab', annualRentalValue: 1000000, usage: 'rented', payEarlyRebate: true }).netAnnualTax === 47500,
           G.convertLandUnits({ value: 1, fromUnit: 'kanal', marlaSqFt: 225 }).sqFt === 4500,
           G.calculateAttestationFees({ service: 'mofa_apostille', subType: 'legal', documentCount: 2 }).totalFee === 9000,

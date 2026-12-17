@@ -120,6 +120,7 @@ export const CALCULATOR_ICON_MAP = {
   property: 'property',
   propertycgt: 'chart',
   stampduty: 'document',
+  punjabuipt: 'bank',
   annualproptax: 'property',
   landunits: 'ruler',
   plotarea: 'ruler',

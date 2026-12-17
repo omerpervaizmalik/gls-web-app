@@ -32,6 +32,13 @@ export {
   calculateAttestationFees
 } from './group-b-property-legal.js';
 export {
+  PUNJAB_UIPT_DISTRICTS,
+  PUNJAB_UIPT_PROPERTY_TYPES,
+  PUNJAB_UIPT_BUILDING_TYPES,
+  DEFAULT_PUNJAB_UIPT_RULES,
+  calculatePunjabUiptTax
+} from './punjab-uipt.js';
+export {
   DEFAULT_GROUP_C_RULES,
   calculateGratuitySettlement,
   calculateEobiAndOvertime,

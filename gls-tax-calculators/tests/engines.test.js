@@ -26,6 +26,7 @@ import {
   calculateProfessionalTax,
   calculateEcommerceTax,
   calculateStampDuty,
+  calculatePunjabUiptTax,
   calculateAnnualPropertyTax,
   convertLandUnits,
   calculateAttestationFees,
@@ -412,7 +413,7 @@ test('Group D: Amount in Words (Urdu/En), Wirasat, Court Fee, Zakat & Urdu Label
   assert.equal(zakat.isLiable, true);
   assert.equal(zakat.zakatPayable, 25000);
 
-  assert.equal(Object.keys(URDU_UI_STRINGS.calculators).length, 49);
+  assert.equal(Object.keys(URDU_UI_STRINGS.calculators).length, 50);
 });
 
 test('Utility Bills Tab: Sec 235 Cert, Domestic/Commercial Electricity, SNGPL Gas & Solar Net Billing', () => {
@@ -454,4 +455,101 @@ test('Property Construction & Daily Life Portals (12 new engines)', () => {
   assert.equal(kpDom.governmentFeeTotal, 440);
   assert.equal(kpDom.grandTotal, 740);
   assert.equal(calculateDomicileFee({ province: 'sindh_karachi', applicants: 1, otherCosts: 0 }).grandTotal, 600);
+});
+
+test('Punjab Excise Property Tax (UIPT) replica matches live Punjab Excise calculations', () => {
+  // 1. Residential House <= 5M exempt (Lahore 225 sq.ft/marla)
+  const res3m = calculatePunjabUiptTax({
+    districtId: '180', tehsilId: '1850', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 400000, structureRate: 1000 }]
+  });
+  assert.equal(res3m.totalPropertyValue, 3000018);
+  assert.equal(res3m.dcCalculatedTax, 0);
+
+  // 2. Residential House 5.5M (0.07%)
+  const res55 = calculatePunjabUiptTax({
+    districtId: '180', tehsilId: '1850', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 900000, structureRate: 1000 }]
+  });
+  assert.equal(res55.totalPropertyValue, 5500040);
+  assert.equal(res55.taxRate, 0.0007);
+  assert.equal(res55.dcCalculatedTax, 3850);
+
+  // 3. Residential House ~10M Lahore (0.08%) vs Multan 272.25 sq.ft/marla (0.07%)
+  const res10Lhr = calculatePunjabUiptTax({
+    districtId: '180', tehsilId: '1850', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(res10Lhr.totalPropertyValue, 10000080);
+  assert.equal(res10Lhr.taxRate, 0.0008);
+  assert.equal(res10Lhr.dcCalculatedTax, 8000);
+
+  const res10Mtn = calculatePunjabUiptTax({
+    districtId: '260', tehsilId: '2120', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(res10Mtn.totalPropertyValue, 9999990);
+  assert.equal(res10Mtn.taxRate, 0.0007);
+  assert.equal(res10Mtn.dcCalculatedTax, 7000);
+
+  // 4. Commercial Shop <= 5M still pays 0.07% (no exemption)
+  const comm3m = calculatePunjabUiptTax({
+    districtId: '180', tehsilId: '1850', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 400000, structureRate: 1000 }]
+  });
+  assert.equal(comm3m.totalPropertyValue, 3000018);
+  assert.equal(comm3m.dcCalculatedTax, 2100);
+
+  // 5. Mixed Ground Floor Shop + Floor 1 House
+  const mixed = calculatePunjabUiptTax({
+    districtId: '180', tehsilId: '1850', landAreaMarla: 5, propertyTypeId: '10',
+    portions: [
+      { portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 1000000, structureRate: 1000 },
+      { portionType: 'Floor', portionNo: '52', portionDisplayNo: '1', coveredAreaSqFt: 1000, buildingTypeId: '1', dcRate: 1000000, structureRate: 1000 }
+    ]
+  });
+  assert.equal(mixed.totalPropertyValue, 7000044);
+  assert.equal(mixed.propertyValueResidential, 1000000);
+  assert.equal(mixed.propertyValueCommercial, 6000044);
+  assert.equal(mixed.residentialCalculatedValue, 700);
+  assert.equal(mixed.commercialCalculatedValue, 4200);
+  assert.equal(mixed.dcCalculatedTax, 4900);
+
+  // 6. Special Property Types: Open Plot, Graveyard, Site, Super Structure, Star Hotel (3x), Non-Star Hotel (2x)
+  const openPlot = calculatePunjabUiptTax({
+    districtId: '180', landAreaMarla: 5, propertyTypeId: '40', openPlotCategory: 'Residential', openPlotDCRate: 2000000, openPlotStructureRate: 0
+  });
+  assert.equal(openPlot.totalPropertyValue, 10000000);
+  assert.equal(openPlot.dcCalculatedTax, 7000);
+
+  const graveyard = calculatePunjabUiptTax({ districtId: '180', landAreaMarla: 5, propertyTypeId: '110' });
+  assert.equal(graveyard.dcCalculatedTax, 0);
+
+  const site = calculatePunjabUiptTax({
+    districtId: '180', landAreaMarla: 5, propertyTypeId: '70',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(site.totalPropertyValue, 9000000);
+  assert.equal(site.dcCalculatedTax, 6300);
+
+  const superStruct = calculatePunjabUiptTax({
+    districtId: '180', landAreaMarla: 5, propertyTypeId: '80',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(superStruct.totalPropertyValue, 2000080);
+  assert.equal(superStruct.dcCalculatedTax, 1400);
+
+  const starHotel = calculatePunjabUiptTax({
+    districtId: '180', landAreaMarla: 5, propertyTypeId: '218', hotelSubType: '1', hotelCategory: '1',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(starHotel.totalPropertyValue, 30000240);
+  assert.equal(starHotel.dcCalculatedTax, 27000);
+
+  const nonStarHotel = calculatePunjabUiptTax({
+    districtId: '180', landAreaMarla: 5, propertyTypeId: '218', hotelSubType: '1', hotelCategory: '0',
+    portions: [{ portionType: 'Ground', portionNo: '51', coveredAreaSqFt: 1000, buildingTypeId: '2', dcRate: 1800000, structureRate: 1000 }]
+  });
+  assert.equal(nonStarHotel.totalPropertyValue, 20000160);
+  assert.equal(nonStarHotel.dcCalculatedTax, 16000);
 });

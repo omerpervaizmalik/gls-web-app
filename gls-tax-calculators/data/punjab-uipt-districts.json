@@ -1,0 +1,804 @@
+[
+  {
+    "id": "10",
+    "name": "Attock",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1010",
+        "name": "Attock"
+      },
+      {
+        "id": "1060",
+        "name": "Fateh Jang"
+      },
+      {
+        "id": "1050",
+        "name": "Hassan Abdal"
+      },
+      {
+        "id": "1090",
+        "name": "Hazro"
+      },
+      {
+        "id": "1011",
+        "name": "Jand"
+      },
+      {
+        "id": "1070",
+        "name": "Pindi Geb"
+      }
+    ]
+  },
+  {
+    "id": "340",
+    "name": "BahawalNagar",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2460",
+        "name": "BahawalNagar"
+      },
+      {
+        "id": "2490",
+        "name": "Chishtian"
+      },
+      {
+        "id": "2470",
+        "name": "Fort Abbas"
+      },
+      {
+        "id": "2480",
+        "name": "HaroonAbad"
+      },
+      {
+        "id": "2450",
+        "name": "MinchinAbad"
+      }
+    ]
+  },
+  {
+    "id": "330",
+    "name": "Bahawalpur",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2430",
+        "name": "Ahmad Pur East"
+      },
+      {
+        "id": "2390",
+        "name": "Bahawalpur"
+      },
+      {
+        "id": "2380",
+        "name": "Hasil Pur"
+      },
+      {
+        "id": "2440",
+        "name": "KhairPur TameWali"
+      },
+      {
+        "id": "2420",
+        "name": "Yazman"
+      }
+    ]
+  },
+  {
+    "id": "60",
+    "name": "Bhakkar",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1390",
+        "name": "Bhakkar"
+      },
+      {
+        "id": "1420",
+        "name": "Darya Khan"
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "name": "Chakwal",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1280",
+        "name": "Chakwal"
+      },
+      {
+        "id": "1300",
+        "name": "Choa Saiden Shah"
+      },
+      {
+        "id": "1310",
+        "name": "Kallar Kahar"
+      },
+      {
+        "id": "1290",
+        "name": "Talagang"
+      }
+    ]
+  },
+  {
+    "id": "101",
+    "name": "CHINIOT",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1553",
+        "name": "Bhawana"
+      },
+      {
+        "id": "1551",
+        "name": "CHINIOT"
+      },
+      {
+        "id": "1554",
+        "name": "Lalian"
+      }
+    ]
+  },
+  {
+    "id": "290",
+    "name": "Dera Ghazi Khan",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2240",
+        "name": "Dera Gazi Khan"
+      },
+      {
+        "id": "2550",
+        "name": "Kot Chutta"
+      },
+      {
+        "id": "2250",
+        "name": "Tausna Sharif"
+      }
+    ]
+  },
+  {
+    "id": "90",
+    "name": "Faisalabad",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1520",
+        "name": "Chak Jhumra"
+      },
+      {
+        "id": "1500",
+        "name": "Dijkot"
+      },
+      {
+        "id": "1490",
+        "name": "Faisalabad"
+      },
+      {
+        "id": "1530",
+        "name": "Jaranwala"
+      },
+      {
+        "id": "1550",
+        "name": "Khurarianwala"
+      },
+      {
+        "id": "1540",
+        "name": "Samundri"
+      },
+      {
+        "id": "1510",
+        "name": "Tandliawala"
+      }
+    ]
+  },
+  {
+    "id": "120",
+    "name": "Gujranwala",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1630",
+        "name": "Gujranwala"
+      },
+      {
+        "id": "1670",
+        "name": "Kamonki"
+      },
+      {
+        "id": "2570",
+        "name": "NOWSHERA VIRKAN"
+      },
+      {
+        "id": "1650",
+        "name": "Qila Dedar Singh"
+      }
+    ]
+  },
+  {
+    "id": "140",
+    "name": "Gujrat",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1710",
+        "name": "Gujrat"
+      },
+      {
+        "id": "1741",
+        "name": "Jala Pur Jattan"
+      },
+      {
+        "id": "1720",
+        "name": "Kharian"
+      },
+      {
+        "id": "1740",
+        "name": "Sarai Alamgir"
+      }
+    ]
+  },
+  {
+    "id": "130",
+    "name": "Hafizabad",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1690",
+        "name": "Hafizabad"
+      },
+      {
+        "id": "1700",
+        "name": "Pindi Bhattian"
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "name": "Jehlum",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1270",
+        "name": "Dina"
+      },
+      {
+        "id": "1220",
+        "name": "Jhelum"
+      },
+      {
+        "id": "2540",
+        "name": "Pind Dadan Khan"
+      },
+      {
+        "id": "1221",
+        "name": "Sohawa"
+      }
+    ]
+  },
+  {
+    "id": "100",
+    "name": "Jhang",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1570",
+        "name": "AhmedPur Sial"
+      },
+      {
+        "id": "2590",
+        "name": "EIGHTEEN-HAZARI"
+      },
+      {
+        "id": "1590",
+        "name": "Jhang"
+      },
+      {
+        "id": "1560",
+        "name": "ShorKot City"
+      }
+    ]
+  },
+  {
+    "id": "190",
+    "name": "Kasur",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1900",
+        "name": "Chunian"
+      },
+      {
+        "id": "1890",
+        "name": "Kasur"
+      },
+      {
+        "id": "1920",
+        "name": "Kot Radha Krishan"
+      },
+      {
+        "id": "1910",
+        "name": "Pattoki"
+      }
+    ]
+  },
+  {
+    "id": "280",
+    "name": "Khanewal",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2210",
+        "name": "Jehanian"
+      },
+      {
+        "id": "2230",
+        "name": "KabirWala"
+      },
+      {
+        "id": "2200",
+        "name": "Khanewal"
+      },
+      {
+        "id": "2220",
+        "name": "Mian Channu"
+      }
+    ]
+  },
+  {
+    "id": "70",
+    "name": "Khushab",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1431",
+        "name": "Joharabad"
+      },
+      {
+        "id": "1430",
+        "name": "Khushab"
+      },
+      {
+        "id": "1440",
+        "name": "Nur Pur Thal"
+      },
+      {
+        "id": "1450",
+        "name": "QuaidAbad"
+      }
+    ]
+  },
+  {
+    "id": "180",
+    "name": "Lahore",
+    "marlaSqFt": 225,
+    "tehsils": [
+      {
+        "id": "1850",
+        "name": "Lahore"
+      }
+    ]
+  },
+  {
+    "id": "310",
+    "name": "Layyah",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2330",
+        "name": "Karor Laal Esan"
+      },
+      {
+        "id": "2310",
+        "name": "Layyah"
+      }
+    ]
+  },
+  {
+    "id": "270",
+    "name": "Lodhran",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2190",
+        "name": "DunyaPur"
+      },
+      {
+        "id": "2180",
+        "name": "Kahror Pacca"
+      },
+      {
+        "id": "2170",
+        "name": "Lodhran"
+      }
+    ]
+  },
+  {
+    "id": "150",
+    "name": "Mandi Bahauddin",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1791",
+        "name": "Malikwal"
+      },
+      {
+        "id": "1790",
+        "name": "Mandi Bahauddin"
+      },
+      {
+        "id": "1792",
+        "name": "Phalia"
+      }
+    ]
+  },
+  {
+    "id": "80",
+    "name": "MianWali",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1460",
+        "name": "MianWali"
+      }
+    ]
+  },
+  {
+    "id": "260",
+    "name": "Multan",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2160",
+        "name": "Jalalpur Pir Wala"
+      },
+      {
+        "id": "2120",
+        "name": "Multan"
+      },
+      {
+        "id": "2150",
+        "name": "Shujabad"
+      }
+    ]
+  },
+  {
+    "id": "370",
+    "name": "Murree",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1180",
+        "name": "Murree"
+      }
+    ]
+  },
+  {
+    "id": "320",
+    "name": "MuzaffarGarh",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2350",
+        "name": "ALI Pur"
+      },
+      {
+        "id": "2370",
+        "name": "Kot Addu"
+      },
+      {
+        "id": "2360",
+        "name": "Kot Jatoi"
+      },
+      {
+        "id": "2340",
+        "name": "Muzaffar Garh"
+      }
+    ]
+  },
+  {
+    "id": "220",
+    "name": "NanKanaSahib",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2010",
+        "name": "NanKanaSahib"
+      },
+      {
+        "id": "2020",
+        "name": "Sangla Hill"
+      },
+      {
+        "id": "2030",
+        "name": "Shahkot"
+      }
+    ]
+  },
+  {
+    "id": "170",
+    "name": "Narowal",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1830",
+        "name": "Narrowal"
+      },
+      {
+        "id": "1840",
+        "name": "ShakarGarh"
+      },
+      {
+        "id": "1841",
+        "name": "Zafarwal"
+      }
+    ]
+  },
+  {
+    "id": "200",
+    "name": "Okara",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1950",
+        "name": "Depalpur"
+      },
+      {
+        "id": "1930",
+        "name": "Okara"
+      },
+      {
+        "id": "1960",
+        "name": "Renala Khurd"
+      }
+    ]
+  },
+  {
+    "id": "250",
+    "name": "PakPattan",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2110",
+        "name": "ArifWala"
+      },
+      {
+        "id": "2100",
+        "name": "PakPattan"
+      }
+    ]
+  },
+  {
+    "id": "350",
+    "name": "Rahim Yar Khan",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2600",
+        "name": "KHAN BELA"
+      },
+      {
+        "id": "2510",
+        "name": "Khan Pur"
+      },
+      {
+        "id": "2520",
+        "name": "LiaquatPur"
+      },
+      {
+        "id": "2500",
+        "name": "Rahim Yaar Khan"
+      },
+      {
+        "id": "2530",
+        "name": "SadiqaBad"
+      }
+    ]
+  },
+  {
+    "id": "300",
+    "name": "RajanPur",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2290",
+        "name": "JamPur"
+      },
+      {
+        "id": "2270",
+        "name": "RajanPur"
+      },
+      {
+        "id": "2280",
+        "name": "Rojhan"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Rawalpindi",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1210",
+        "name": "GujarKhan"
+      },
+      {
+        "id": "1170",
+        "name": "Kallar Syedan"
+      },
+      {
+        "id": "1100",
+        "name": "Rawalpindi"
+      },
+      {
+        "id": "1130",
+        "name": "Taxila"
+      }
+    ]
+  },
+  {
+    "id": "240",
+    "name": "Sahiwal",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2090",
+        "name": "Chichawatni"
+      },
+      {
+        "id": "2091",
+        "name": "Iqbal Nagar"
+      },
+      {
+        "id": "2040",
+        "name": "Sahiwal"
+      }
+    ]
+  },
+  {
+    "id": "50",
+    "name": "Sargodha",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1350",
+        "name": "Bhalwal"
+      },
+      {
+        "id": "1751",
+        "name": "Bhera"
+      },
+      {
+        "id": "1380",
+        "name": "Kot Momin"
+      },
+      {
+        "id": "1370",
+        "name": "Sahiwal"
+      },
+      {
+        "id": "1320",
+        "name": "Sargodha"
+      },
+      {
+        "id": "1360",
+        "name": "Shahpur"
+      },
+      {
+        "id": "1340",
+        "name": "Sillanwali"
+      }
+    ]
+  },
+  {
+    "id": "210",
+    "name": "SheikhuPura",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1980",
+        "name": "Ferozewala"
+      },
+      {
+        "id": "1990",
+        "name": "Muridkay"
+      },
+      {
+        "id": "2001",
+        "name": "Safdarabad"
+      },
+      {
+        "id": "2000",
+        "name": "SharaqPur"
+      },
+      {
+        "id": "1970",
+        "name": "SheikuPura"
+      }
+    ]
+  },
+  {
+    "id": "160",
+    "name": "Sialkot",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1750",
+        "name": "Daska"
+      },
+      {
+        "id": "1760",
+        "name": "Pasrur"
+      },
+      {
+        "id": "1770",
+        "name": "Sambrial"
+      },
+      {
+        "id": "1780",
+        "name": "Sialkot"
+      }
+    ]
+  },
+  {
+    "id": "110",
+    "name": "Toba Tek Singh",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1620",
+        "name": "Gojra"
+      },
+      {
+        "id": "1610",
+        "name": "Kamalia"
+      },
+      {
+        "id": "1631",
+        "name": "Pir Mahal"
+      },
+      {
+        "id": "1600",
+        "name": "Toba Tek Singh"
+      }
+    ]
+  },
+  {
+    "id": "230",
+    "name": "Vehari",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "2060",
+        "name": "BureWala"
+      },
+      {
+        "id": "2070",
+        "name": "Mailsi"
+      },
+      {
+        "id": "2050",
+        "name": "Vehari"
+      }
+    ]
+  },
+  {
+    "id": "360",
+    "name": "Wazirabad",
+    "marlaSqFt": 272.25,
+    "tehsils": [
+      {
+        "id": "1640",
+        "name": "Ali Pur Chatha"
+      },
+      {
+        "id": "1660",
+        "name": "Wazirabad"
+      }
+    ]
+  }
+]

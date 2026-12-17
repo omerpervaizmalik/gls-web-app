@@ -29,8 +29,9 @@ export const RELATED_CALCULATORS = {
   zakat: ['goldsilver', 'wirasat', 'sharescgt', 'inflation', 'salary', 'amountwords'],
   property: ['propertycgt', 'stampduty', 'annualproptax', 'landunits', 'nonfiler', 'rental'],
   propertycgt: ['property', 'stampduty', 'rental', 'nonfiler', 'landunits', 'wirasat'],
-  stampduty: ['property', 'rental', 'domicile', 'courtfee', 'attestation', 'amountwords'],
-  annualproptax: ['property', 'rental', 'stampduty', 'landunits', 'plotarea', 'proftax'],
+  stampduty: ['punjabuipt', 'property', 'rental', 'domicile', 'courtfee', 'attestation'],
+  punjabuipt: ['annualproptax', 'property', 'stampduty', 'landunits', 'plotarea', 'rental'],
+  annualproptax: ['punjabuipt', 'property', 'rental', 'stampduty', 'landunits', 'plotarea'],
   landunits: ['plotarea', 'construction', 'brickwall', 'property', 'stampduty', 'annualproptax'],
   plotarea: ['landunits', 'construction', 'brickwall', 'property', 'stampduty', 'annualproptax'],
   construction: ['brickwall', 'plotarea', 'landunits', 'property', 'stampduty', 'inflation'],
@@ -111,6 +112,36 @@ export const REFERENCE_GUIDES = {
           qUr: 'کیا پارٹنرشپ (AOP) کے منافع پر پارٹنرز کو دوبارہ ٹیکس دینا پڑتا ہے؟',
           aEn: 'No — under Section 92, once the AOP pays tax, partners’ share is exempt (unless turnover >= Rs. 300M without audited financials).',
           aUr: 'نہیں — سیکشن 92 کے تحت جب اے او پی اپنا ٹیکس ادا کر دے تو پارٹنرز کا حصہ دوبارہ ٹیکس سے مستثنیٰ ہے۔'
+        }
+      ]
+    },
+    punjabuipt: {
+      lawCitation: 'Punjab Urban Immovable Property Tax Act, 1958 (amended via Punjab Finance Act 2024/2025 — DC Valuation Capital Slabs)',
+      whatChangedEn: [
+        'Punjab shifted Urban Immovable Property Tax (UIPT) from old Annual Rental Value (ARV) tables to DC Valuation Table (Capital Value) slabs across all 38 districts.',
+        'Residential Exemption: Residential properties with Total DC Value up to Rs. 5,000,000 are 100% exempt (0%). Commercial properties have no Rs. 5M exemption (0.07% applies).',
+        'DC Value Slabs: Rs. 5M–10M = 0.07% (0.0007), Rs. 10M–25M = 0.08% (0.0008), Above Rs. 25M = 0.09% (0.0009).',
+        'Special Valuation Multipliers: Star Hotels are assessed at 3× DC value, Non-Star Hotels at 2× DC value, Guest Houses/Motels at 1×, and Graveyards are 100% exempt.',
+        'Marla Standard: Lahore uses 225 Sq.Ft./Marla while other Punjab districts use 272.25 Sq.Ft./Marla for Ground Floor covered vs. open area split.'
+      ],
+      whatChangedUr: [
+        'پنجاب حکومت نے اربن امووایبل پراپرٹی ٹیکس (UIPT) کو پرانے کرایہ سسٹم سے تبدیل کر کے تمام 38 اضلاع میں ڈی سی ریٹ (کیپیٹل ویلیو) سلیبز پر منتقل کر دیا ہے۔',
+        'رہائشی چھوٹ: 50 لاکھ روپے تک کی کل ڈی سی ویلیو والی رہائشی جائیدادیں ٹیکس سے مکمل مستثنیٰ (0%) ہیں، جبکہ کمرشل پراپرٹی پر کم از کم 0.07% لاگو ہوتا ہے۔',
+        'ٹیکس سلیبز: 50 لاکھ تا 1 کروڑ = 0.07%، 1 کروڑ تا 2.5 کروڑ = 0.08%، اور 2.5 کروڑ سے زائد پر 0.09% سالانہ ٹیکس لاگو ہوتا ہے۔',
+        'خصوصی ریٹس: اسٹار ہوٹل پر 3 گنا اور نان اسٹار ہوٹل پر 2 گنا ویلیوایشن ملٹی پلائر لگتا ہے جبکہ قبرستان مکمل مستثنیٰ ہیں۔'
+      ],
+      faqs: [
+        {
+          qEn: 'How are mixed Residential + Commercial buildings (e.g. Ground Floor Shop + 1st Floor House) taxed?',
+          qUr: 'مخلوط عمارت (گراؤنڈ فلور دکان اور اوپر گھر) پر پراپرٹی ٹیکس کیسے نکلتا ہے؟',
+          aEn: 'Ground Floor portions carry the DC land value plus their structure value, while upper floors/basements carry structure value only. The tax rate slab is determined by Total Property Value and applied to both Residential and Commercial portions.',
+          aUr: 'گراؤنڈ فلور کے حصے میں زمین اور تعمیر دونوں کی قیمت شامل ہوتی ہے جبکہ اوپری منزلوں یا بیسمنٹ میں صرف تعمیراتی قیمت شامل ہوتی ہے۔ ٹیکس سلیب کل پراپرٹی ویلیو کے مطابق طے ہوتا ہے۔'
+        },
+        {
+          qEn: 'Where do I get my area’s DC Land Rate and Structure Rate?',
+          qUr: 'اپنے علاقے کا ڈی سی لینڈ ریٹ اور اسٹرکچر ریٹ کہاں سے ملے گا؟',
+          aEn: 'Check the latest District Collector (DC) Valuation Table notified by the Punjab Board of Revenue (e-Stamping / PLRA portal) for your Mouza/Block and enter the per-Marla land rate and per-Sq.Ft. structure rate here.',
+          aUr: 'پنجاب بورڈ آف ریونیو (ای اسٹامپنگ پورٹل) کے تازہ ترین ڈی سی ویلیوایشن ٹیبل سے اپنے موضع/بلاک کا فی مرلہ لینڈ ریٹ اور فی مربع فٹ اسٹرکچر ریٹ دیکھ کر یہاں درج کریں۔'
         }
       ]
     },
