@@ -55,16 +55,15 @@ window.initGLSCalculatorPortal = function (opts) {
         { id: 'courtfee', portal: 'tax-legal', group: 'legal-islamic', num: 22, en: 'Civil Court Fee' },
         { id: 'zakat', portal: 'tax-legal', group: 'legal-islamic', num: 23, en: 'Zakat Calculator' },
 
-        /* Portal 2: Property & Construction (9) */
+        /* Portal 2: Property & Construction (8) */
         { id: 'property', portal: 'property-portal', group: 'property-tax', num: 1, en: 'Property 236C/236K' },
         { id: 'propertycgt', portal: 'property-portal', group: 'property-tax', num: 2, en: 'Property CGT (37)' },
         { id: 'stampduty', portal: 'property-portal', group: 'property-tax', num: 3, en: 'Punjab e-Stamp' },
         { id: 'punjabuipt', portal: 'property-portal', group: 'property-tax', num: 4, en: 'Punjab Excise UIPT' },
-        { id: 'annualproptax', portal: 'property-portal', group: 'property-tax', num: 5, en: 'Annual Prop. Tax' },
-        { id: 'landunits', portal: 'property-portal', group: 'property-land-build', num: 6, en: 'Land Units (Marla)' },
-        { id: 'plotarea', portal: 'property-portal', group: 'property-land-build', num: 7, en: 'Plot Area & Sizes' },
-        { id: 'construction', portal: 'property-portal', group: 'property-land-build', num: 8, en: 'House Construction' },
-        { id: 'brickwall', portal: 'property-portal', group: 'property-land-build', num: 9, en: 'Brick & Cement Wall' },
+        { id: 'landunits', portal: 'property-portal', group: 'property-land-build', num: 5, en: 'Land Units (Marla)' },
+        { id: 'plotarea', portal: 'property-portal', group: 'property-land-build', num: 6, en: 'Plot Area & Sizes' },
+        { id: 'construction', portal: 'property-portal', group: 'property-land-build', num: 7, en: 'House Construction' },
+        { id: 'brickwall', portal: 'property-portal', group: 'property-land-build', num: 8, en: 'Brick & Cement Wall' },
 
         /* Portal 3: Utility Bills & Solar (5) */
         { id: 'electax', portal: 'utility-bills', group: 'utility-bills', num: 1, en: 'Electricity Tax Cert (235)' },

@@ -15,7 +15,7 @@
   "inflationYearsSupported": "1990–2026 (PBS CPI)",
   "referenceGuidesFile": "data/reference-guides.json",
   "lastVerified": "2026-12-13",
-  "totalImplemented": 50,
+  "totalImplemented": 49,
   "portalTabs": [
     {
       "id": "tax-legal",
@@ -28,7 +28,7 @@
       "id": "property-portal",
       "title": "Property & Construction",
       "titleUr": "پراپرٹی، کنسٹرکشن اور زمین",
-      "count": 9,
+      "count": 8,
       "categoryIds": ["property-tax", "property-land-build"]
     },
     {
@@ -75,7 +75,6 @@
     { "id": "propertycgt", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/property-cgt-calculator", "title": "Property CGT (Sec 37(1A))", "titleUr": "پراپرٹی کیپیٹل گینز ٹیکس", "engine": "engines/property-cgt.js", "status": "implemented" },
     { "id": "stampduty", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/punjab-stamp-duty-calculator", "title": "Punjab e-Stamp & Rent Agreement", "titleUr": "پنجاب ای اسٹامپ اور کرایہ نامہ", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
     { "id": "punjabuipt", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/punjab-excise-property-tax-calculator", "title": "Punjab Excise Property Tax (UIPT)", "titleUr": "پنجاب ایکسائز پراپرٹی ٹیکس کیلکولیٹر (UIPT)", "engine": "engines/punjab-uipt.js", "status": "implemented" },
-    { "id": "annualproptax", "portalTab": "property-portal", "category": "property-tax", "slug": "/property/annual-property-tax-calculator", "title": "Annual Excise Property Tax", "titleUr": "سالانہ ایکسائز پراپرٹی ٹیکس", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
     { "id": "landunits", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/land-unit-converter", "title": "Land Unit Converter (Marla/Kanal/Murabba)", "titleUr": "زمین کی پیمائش کنورٹر", "engine": "engines/group-b-property-legal.js", "status": "implemented" },
     { "id": "plotarea", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/plot-area-calculator", "title": "Plot Area & Society Dimensions", "titleUr": "پلاٹ رقبہ اور سوسائٹی سائز", "engine": "engines/property-construction.js", "status": "implemented" },
     { "id": "construction", "portalTab": "property-portal", "category": "property-land-build", "slug": "/property/house-construction-cost-calculator", "title": "House Construction & Grey Structure Cost", "titleUr": "گھر کی تعمیر اور گرے اسٹرکچر لاگت", "engine": "engines/property-construction.js", "status": "implemented" },

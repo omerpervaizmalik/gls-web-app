@@ -413,7 +413,7 @@ test('Group D: Amount in Words (Urdu/En), Wirasat, Court Fee, Zakat & Urdu Label
   assert.equal(zakat.isLiable, true);
   assert.equal(zakat.zakatPayable, 25000);
 
-  assert.equal(Object.keys(URDU_UI_STRINGS.calculators).length, 50);
+  assert.equal(Object.keys(URDU_UI_STRINGS.calculators).length, 49);
 });
 
 test('Utility Bills Tab: Sec 235 Cert, Domestic/Commercial Electricity, SNGPL Gas & Solar Net Billing', () => {

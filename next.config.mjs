@@ -30,6 +30,11 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/property/annual-property-tax-calculator',
+        destination: '/property/punjab-excise-property-tax-calculator',
+        permanent: true,
+      },
       ...legacyPages.map((page) => ({
         source: `/${page}.html`,
         destination: `/${page}`,
