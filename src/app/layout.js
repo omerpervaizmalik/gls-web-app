@@ -96,7 +96,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${cinzel.variable} ${inter.variable} ${notoUrdu.variable}`}>
       <head>
-        <link rel="stylesheet" href="https://cdn.lineicons.com/5.3/lineicons.min.css" />
+        <link rel="preload" as="image" href="/hero-bg.webp" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }}

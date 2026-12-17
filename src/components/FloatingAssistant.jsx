@@ -136,7 +136,7 @@ export default function FloatingAssistant() {
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0f2942] to-[#0f6b4e] text-white px-4 py-3.5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="GLS" className="w-9 h-9 rounded-full bg-white p-0.5 object-contain" />
+              <img src="/logo.webp" alt="GLS" width={36} height={36} loading="lazy" decoding="async" className="w-9 h-9 rounded-full bg-white p-0.5 object-contain" />
               <div>
                 <div className="font-bold text-sm leading-tight">GLS AI Legal Assistant</div>
                 <div className="text-[11px] text-[#8ee6c6] flex items-center gap-1.5 mt-0.5">

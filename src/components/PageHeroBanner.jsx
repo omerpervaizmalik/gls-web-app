@@ -2,7 +2,7 @@ export default function PageHeroBanner({
   eyebrow,
   title,
   subtitle,
-  image = '/hero-bg.png',
+  image = '/hero-bg.webp',
   rightSlot = null,
   actions = null,
 }) {

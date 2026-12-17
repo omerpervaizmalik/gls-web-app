@@ -151,8 +151,11 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0 group">
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="Get Legal Solution"
+            width={103}
+            height={40}
+            decoding="async"
             className="h-9 sm:h-10 w-auto object-contain drop-shadow-sm transition-transform group-hover:scale-105"
           />
           <div className="leading-tight">

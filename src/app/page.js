@@ -169,16 +169,27 @@ export default function HomePage() {
     <div>
       {/* 1. HERO SECTION — LAW FIRM AUTHORITY FIRST */}
       <section className="relative overflow-hidden bg-[#0a1e33] text-white">
-        {/* Transparent Background Video */}
+        {/* Optimized WebP Hero Background Image (Instant LCP with fetchPriority=high) */}
+        <img
+          src="/hero-bg.webp"
+          alt=""
+          width={1024}
+          height={396}
+          fetchPriority="high"
+          decoding="async"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+        />
+        {/* Transparent Background Video (Desktop only, lazy metadata preload to avoid 3.8MB mobile payload) */}
         <video
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          poster="/hero-bg.png"
+          preload="none"
+          poster="/hero-bg.webp"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>

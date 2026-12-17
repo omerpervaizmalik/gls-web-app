@@ -10,7 +10,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="Get Legal Solution" className="h-11 w-auto" />
+              <img src="/logo.webp" alt="Get Legal Solution" width={113} height={44} loading="lazy" decoding="async" className="h-11 w-auto" />
               <div>
                 <div className="font-display font-bold text-white text-lg tracking-wide">
                   GET LEGAL <span className="text-[#f0ca75]">SOLUTION</span>
