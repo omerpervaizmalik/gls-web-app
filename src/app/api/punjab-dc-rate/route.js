@@ -1,24 +1,31 @@
 import { NextResponse } from 'next/server';
 
+export const runtime = 'nodejs';
+export const preferredRegion = ['dxb1', 'bom1', 'sin1'];
+export const dynamic = 'force-dynamic';
+
 const BASE = 'https://es.punjab-zameen.gov.pk/eStampCitizenPortal/api/Proxy/Locations';
 
 async function fetchPunjabApi(pathWithQuery, jsonBody = null) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
+  const timeout = setTimeout(() => controller.abort(), 9000);
   try {
+    const bodyStr = jsonBody !== null ? JSON.stringify(jsonBody) : '';
     const opts = {
       method: 'POST',
       headers: {
-        Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; GetLegalSolution/2.0)',
+        Accept: 'application/json, text/plain, */*',
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': String(Buffer.byteLength(bodyStr)),
+        'X-Requested-With': 'XMLHttpRequest',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        Referer: 'https://es.punjab-zameen.gov.pk/eStampCitizenPortal/ChallanFormView/RateOfChallanView?name=PropertyDCValuation&vCount=62',
+        Origin: 'https://es.punjab-zameen.gov.pk',
       },
+      body: bodyStr,
       signal: controller.signal,
       cache: 'no-store',
     };
-    if (jsonBody !== null) {
-      opts.headers['Content-Type'] = 'application/json';
-      opts.body = JSON.stringify(jsonBody);
-    }
     const res = await fetch(`${BASE}${pathWithQuery}`, opts);
     if (!res.ok) {
       return { ok: false, status: res.status, error: `Upstream returned HTTP ${res.status}` };
@@ -26,10 +33,15 @@ async function fetchPunjabApi(pathWithQuery, jsonBody = null) {
     const data = await res.json();
     return { ok: true, data };
   } catch (err) {
+    const causeCode = err?.cause?.code || err?.code || '';
+    const causeMsg = err?.cause?.message || '';
     return {
       ok: false,
       status: 502,
-      error: err?.name === 'AbortError' ? 'Punjab e-Stamping portal timed out' : (err?.message || 'Upstream request failed'),
+      error:
+        err?.name === 'AbortError'
+          ? 'Punjab e-Stamping portal timed out'
+          : [err?.message || 'Upstream request failed', causeCode, causeMsg].filter(Boolean).join(' | '),
     };
   } finally {
     clearTimeout(timeout);
